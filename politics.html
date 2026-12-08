@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mambo.ke - Kenya's Stories</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f4f4;color:#111}
+header{background:#b91c1c;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header b{font-size:24px} header b span{color:#facc15}
+.menu{background:#111;color:#fff;display:flex;gap:16px;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+.menu a{color:#fff;text-decoration:none;font-size:14px;cursor:pointer} .menu a.active{color:#facc15}
+.breaking{background:#facc15;padding:9px 12px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{background:#111;color:#fff;padding:6px 16px;font-size:12px;text-align:center}
+.hero{margin:14px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);cursor:pointer}
+.hero img{width:100%;height:280px;object-fit:cover;display:block}
+.hero div{padding:14px} .hero h1{font-size:23px;line-height:1.2}
+.cat{color:#b91c1c;font-size:12px;font-weight:800;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 20px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);cursor:pointer;opacity:1!important;transform:none!important}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card div{padding:10px} .card p{font-weight:700;font-size:14px;line-height:1.3}
+.section{padding:6px 14px} .section h3{font-size:19px;margin:14px 0 10px;border-left:4px solid #b91c1c;padding-left:8px}
+footer{background:#111;color:#fff;padding:20px 16px;text-align:center;font-size:13px;line-height:1.7}
+footer a{color:#facc15;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:99;overflow-y:auto}
+.story-page{background:#fff;max-width:720px;margin:20px auto;border-radius:12px;overflow:hidden}
+.story-page img{width:100%;height:280px;object-fit:cover;display:block}
+.story-page .pad{padding:16px} .story-page h2{font-size:24px;margin:8px 0 12px}
+#storyBody p{line-height:1.7;margin-bottom:12px;font-size:17px}
+.btn{background:#b91c1c;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;margin:0 16px 16px}
+.comment-box{border-top:1px solid #eee;padding:16px} .comment-box input,.comment-box textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.comment-item{background:#f8f8f8;padding:10px;border-radius:8px;margin:6px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero img{height:210px}}
+</style></head>
+<body>
+<header><b>MAMBO<span>.ke</span></b><span>🇰🇪 Kenya</span></header>
+<nav class="menu"><a class="active" onclick="showPage('home',this)">Home</a><a onclick="showPage('politics',this)">Politics</a><a onclick="showPage('sports',this)">Sports</a><a onclick="showPage('business',this)">Business</a><a onclick="showPage('ent',this)">Entertainment</a><a onclick="showPage('edu',this)">Education</a><a onclick="showPage('health',this)">Health</a><a onclick="openInfo('about')">About</a><a onclick="openInfo('contact')">Contact</a></nav>
+<div class="breaking" id="breakingText" onclick="openBreaking()">Mombasa Birthday Tragedy: Chunna, 32, Bedridden 9 Months - Family Demands Justice</div>
+<div class="live" id="liveBar">Mambo.ke • Bungoma • Kenya</div>
+
+<div class="page active" id="page-home">
+<div class="hero" onclick="openStory('story-main')"><img src="kalonzo.png" onerror="this.src='https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900'"><div><span class="cat">MIGORI • POLITICS</span><h1>Kalonzo Revives Raila's Canaan Dream In Migori - Journey Still On!</h1><p style="color:#555;margin-top:6px">Tap to read full story →</p></div></div>
+<div class="section"><h3>🔥 Trending Now</h3><div class="grid">
+<div class="card" onclick="openStory('news-mombasa')"><img src="Ashanti.png" onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600'"><div><span class="cat">🔥 #1 TRENDING • MOMBASA</span><p>Mombasa Birthday Tragedy: Chunna, 32, Bedridden 9 Months - Family Demands Justice</p></div></div>
+<div class="card" onclick="openStory('news-mackenzie')"><img src="mackenzi.png" onerror="this.src='https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600'"><div><span class="cat">🔥 #2 TRENDING • SHAKAHOLA</span><p>BREAKING: Mackenzie Jailed 200 Years For Shakahola Massacre - 190 Children Dead</p></div></div>
+<div class="card" onclick="openStory('story-inflation')"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600"><div><span class="cat">BUSINESS</span><p>Inflation Hits 7.3% - Unga, Fuel All Up</p></div></div>
+<div class="card" onclick="openStory('health-ebola')"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600"><div><span class="cat">HEALTH • URGENT</span><p>Ebola In Kenya: 9 Cases, What You Must Know To Stay Safe</p></div></div>
+<div class="card" onclick="openStory('story-stars')"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600"><div><span class="cat">SPORTS</span><p>Harambee Stars Must Beat South Africa Nov 13 &amp; 17</p></div></div>
+<div class="card" onclick="openStory('health-sha')"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600"><div><span class="cat">SHA / SHIF</span><p>SHA Explained: Why Your Hospital Bill Is Different Now</p></div></div>
+</div></div>
+<div class="section"><h3>Entertainment &amp; Education</h3><div class="grid">
+<div class="card" onclick="openStory('story-ent1')"><img src="charleen.png" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600'"><div><span class="cat">SHOWBIZ</span><p>Charlene Ruto Wedding Fever - G-Wagons, Private Plane</p></div></div>
+<div class="card" onclick="openStory('story-ent2')"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600"><div><span class="cat">GOSSIP</span><p>Nairobi TikTokers Take Over Sarit Expo 2026</p></div></div>
+<div class="card" onclick="openStory('edu-kcse')"><img src="KCSE.png" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600'"><div><span class="cat">KCSE 2026</span><p>KCSE 2026: What Changed, Results Date &amp; What Next</p></div></div>
+<div class="card" onclick="openStory('story-tech')"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600"><div><span class="cat">AI / EDUCATION</span><p>Ruto: Teach AI Or Your Students Will Be Jobless</p></div></div>
+<div class="card" onclick="openStory('feat-mambo')"><img src="About uss.png" onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600'"><div><span class="cat">EDITOR'S PICK</span><p>From Bungoma To Nairobi: What determination leads to in a career</p></div></div>
+<div class="card" onclick="openStory('feat-kibabii-thespians')"><img src="main.jpg" onerror="this.src='https://images.unsplash.com/photo-1503096225-3c8e5a6d2b6a?w=600'"><div><span class="cat">HUMAN STORY</span><p>Kibabii young creatives who make money through set book performances</p></div></div>
+</div></div>
+</div>
+
+<div class="page" id="page-politics"><div class="section"><h3>Politics</h3><div class="grid">
+<div class="card" onclick="openStory('story-main')"><img src="kalonzo.png"><div><span class="cat">MIGORI</span><p>Kalonzo Revives Raila's Canaan Dream In Migori</p></div></div>
+<div class="card" onclick="openStory('pol-ruto')"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"><div><span class="cat">STATE HOUSE</span><p>Ruto Announces Loans &amp; 150,000 Internships</p></div></div>
+<div class="card" onclick="openStory('pol-makueni')"><img src="https://images.unsplash.com/photo-1465447142348-e9952c393450?w=600"><div><span class="cat">COUNTY</span><p>Bungoma Roads: MCA Demands Action</p></div></div>
+</div></div></div>
+
+<div class="page" id="page-sports"><div class="section"><h3>Sports</h3><div class="grid">
+<div class="card" onclick="openStory('story-stars')"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600"><div><span class="cat">FOOTBALL</span><p>Harambee Stars Must Beat South Africa</p></div></div>
+<div class="card" onclick="openStory('sport-kipyegon')"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600"><div><span class="cat">RUGBY</span><p>Kenya Wins First Olympic Gold In Women's Rugby Sevens</p></div></div>
+<div class="card" onclick="openStory('sport-kabarnet')"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600"><div><span class="cat">BASKETBALL</span><p>Kabarnet High Wins Rift Valley Basketball Final</p></div></div>
+</div></div></div>
+
+<div class="page" id="page-business"><div class="section"><h3>Business</h3><div class="grid">
+<div class="card" onclick="openStory('story-inflation')"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600"><div><span class="cat">BUSINESS</span><p>Inflation Hits 7.3%</p></div></div>
+<div class="card" onclick="openStory('biz-mpesa')"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600"><div><span class="cat">M-PESA</span><p>M-Pesa Hits 60M Users - Kenyans Want Cheaper Fuliza</p></div></div>
+<div class="card" onclick="openStory('biz-mango')"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=600"><div><span class="cat">FARMING</span><p>Makueni Mango Farmers Earn More - But Middlemen Eat Profit</p></div></div>
+<div class="card" onclick="openStory('tech-ai')"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600"><div><span class="cat">AI MONEY</span><p>Kenyan Youth Using AI To Make KSh 50k Per Month</p></div></div>
+</div></div></div>
+
+<div class="page" id="page-ent"><div class="section"><h3>Entertainment</h3><div class="grid">
+<div class="card" onclick="openStory('story-ent1')"><img src="charleen.png"><div><span class="cat">SHOWBIZ</span><p>Charlene Ruto Wedding Fever</p></div></div>
+<div class="card" onclick="openStory('story-ent2')"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600"><div><span class="cat">GOSSIP</span><p>Nairobi TikTokers Take Over Sarit Expo 2026</p></div></div>
+<div class="card" onclick="openStory('story-ent3')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"><div><span class="cat">MOVIES</span><p>Kenyan Film 'Nairobi Half Life 2' Premieres in CBD</p></div></div>
+</div></div></div>
+
+<div class="page" id="page-edu"><div class="section"><h3>Education</h3><div class="grid">
+<div class="card" onclick="openStory('edu-kcse')"><img src="KCSE.png"><div><span class="cat">KCSE 2026</span><p>KCSE 2026: What Changed, Results Date &amp; What Next</p></div></div>
+<div class="card" onclick="openStory('edu-funding')"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600"><div><span class="cat">UNIVERSITY</span><p>New University Funding Model: Who Pays What?</p></div></div>
+<div class="card" onclick="openStory('edu-cbc')"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600"><div><span class="cat">CBC</span><p>CBC Confusion: Parents, Teachers Still Struggling</p></div></div>
+<div class="card" onclick="openStory('feat-harvard')"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600"><div><span class="cat">EDUCATION</span><p>Girl From Bungoma Gets B+ And Joins Harvard</p></div></div>
+</div></div></div>
+
+<div class="page" id="page-health"><div class="section"><h3>Health</h3><div class="grid">
+<div class="card" onclick="openStory('health-ebola')"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600"><div><span class="cat">HEALTH</span><p>Ebola In Kenya: 9 Cases, What You Must Know</p></div></div>
+<div class="card" onclick="openStory('health-sha')"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600"><div><span class="cat">SHA</span><p>SHA Explained: Why Your Hospital Bill Is Different Now</p></div></div>
+<div class="card" onclick="openStory('health-mental')"><img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600"><div><span class="cat">MENTAL HEALTH</span><p>Kenyan Youth Stress: Why So Many Are Quietly Suffering</p></div></div>
+</div></div></div>
+
+<div class="section"><h3>World News</h3><div class="grid">
+<div class="card" onclick="openStory('world-usa')"><img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=600"><div><span class="cat">USA</span><p>US Midterms Shock Trump - Democrats Win Senate</p></div></div>
+<div class="card" onclick="openStory('world-uk')"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600"><div><span class="cat">UK</span><p>UK Announces New Visa Rules For Kenyan Students</p></div></div>
+<div class="card" onclick="openStory('world-china')"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600"><div><span class="cat">CHINA</span><p>China Launches Fastest Train - Nairobi To Mombasa In 2 Hours Dream?</p></div></div>
+</div></div>
+
+<footer><b>MAMBO.ke Media</b><br>Founded 2026 in Bungoma by Joshua Maundu<br><a onclick="openInfo('about')">About Us</a> • <a onclick="openInfo('team')">Our Team</a> • <a onclick="openInfo('contact')">Contact</a> • <a onclick="openInfo('advertise')">Advertise</a> • <a onclick="openInfo('privacy')">Privacy</a> • <a onclick="openInfo('terms')">Terms</a><br>maundujoshua512@gmail.com | +254 710 106 060<br>© 2026 Mambo.ke - Stay Informed</footer>
+
+<div class="modal" id="storyModal"><div class="story-page light">
+<img id="storyImg" src=""><div class="pad"><span class="cat" id="storyCat"></span><br><small id="storySmall" style="color:#666"></small><h2 id="storyTitle"></h2><div id="storyBody"></div></div>
+<div class="comment-box"><b>Comments (<span class="c-count">0</span>)</b><div class="comment-list"></div><button class="btn" onclick="toggleComments(this)">💬 Write Comment</button><div class="comment-form" style="display:none"><input class="comment-name" placeholder="Your Name"><textarea class="comment-text" placeholder="Write your comment..."></textarea><button class="btn" onclick="postComment(this)">Post Comment</button></div></div>
+<button class="btn" onclick="closeStory()">← Back</button>
+<button class="btn" onclick="shareWhatsApp()" style="background:#25D366">Share on WhatsApp</button>
+</div></div>
+
+<script>
+const STORIES={
+"story-main":{cat:"MIGORI • POLITICS",title:"Kalonzo Revives Raila's Canaan Dream In Migori - Journey Still On!",img:"kalonzo.png",body:"<p>Kalonzo in Migori - full story coming. Edit this story in the code to add your full article.</p><p>Your site is now clean and working. All cards open.</p>"},
+"story-inflation":{cat:"BUSINESS",title:"Inflation Hits 7.3% - Unga, Fuel All Up",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800",body:"<p>Inflation has hit 7.3%. Unga, fuel and food prices are up. Kenyans are feeling the pain.</p>"},
+"story-stars":{cat:"SPORTS",title:"Harambee Stars Must Beat South Africa Nov 13 & 17",img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800",body:"<p>Harambee Stars must win against South Africa on Nov 13 & 17 to keep hopes alive.</p>"},
+"health-ebola":{cat:"HEALTH • URGENT",title:"Ebola In Kenya: 9 Cases, What You Must Know To Stay Safe",img:"https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800",body:"<p>Ebola: 9 cases reported. Wash hands, avoid contact, report symptoms early. Stay safe.</p>"},
+"health-sha":{cat:"SHA / SHIF",title:"SHA Explained: Why Your Hospital Bill Is Different Now",img:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800",body:"<p>SHA replaces NHIF. Your hospital bill is different because of new SHA rates and registration.</p>"},
+"health-mental":{cat:"MENTAL HEALTH",title:"Kenyan Youth Stress: Why So Many Are Quietly Suffering",img:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800",body:"<p>Many Kenyan youth are quietly suffering from stress. Talk to someone. You are not alone.</p>"},
+"story-ent1":{cat:"SHOWBIZ",title:"Charlene Ruto Wedding Fever - G-Wagons, Private Plane",img:"charleen.png",body:"<p>Charlene Ruto wedding fever - G-Wagons, private plane and big celebrations.</p>"},
+"story-ent2":{cat:"GOSSIP",title:"Nairobi TikTokers Take Over Sarit Expo 2026",img:"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800",body:"<p>Nairobi TikTokers took over Sarit Expo 2026 with fans, dances and creators.</p>"},
+"story-ent3":{cat:"MOVIES",title:"Kenyan Film 'Nairobi Half Life 2' Premieres in CBD",img:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800",body:"<p>Nairobi Half Life 2 premiered in CBD to a full house.</p>"},
+"edu-kcse":{cat:"KCSE 2026",title:"KCSE 2026: What Changed, Results Date & What Next",img:"KCSE.png",body:"<p>KCSE 2026: What changed, when results come out and what to do next.</p>"},
+"edu-funding":{cat:"UNIVERSITY",title:"New University Funding Model: Who Pays What?",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800",body:"<p>New University Funding Model explained: who pays what, bands and HELB.</p>"},
+"edu-cbc":{cat:"CBC",title:"CBC Confusion: Parents, Teachers Still Struggling",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800",body:"<p>CBC confusion continues. Parents and teachers are still struggling with new system.</p>"},
+"story-tech":{cat:"AI / EDUCATION",title:"Ruto: Teach AI Or Your Students Will Be Jobless",img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",body:"<p>Teach AI or your students will be jobless - schools must adapt to AI era.</p>"},
+"tech-ai":{cat:"AI MONEY",title:"Kenyan Youth Using AI To Make KSh 50k Per Month",img:"https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800",body:"<p>Kenyan youth are using AI tools to earn KSh 50k per month with content, design and coding.</p>"},
+"news-mombasa":{cat:"🔥 #1 TRENDING • MOMBASA • HEALTH",title:"Mombasa Birthday Tragedy: Chunna, 32, Bedridden 9 Months - Family Demands Justice",img:"Ashanti.png",body:"<p>Mombasa Birthday Tragedy: Chunna, 32, bedridden 9 months. Family demands justice.</p>"},
+"news-mackenzie":{cat:"🔥 #2 TRENDING • SHAKAHOLA • CRIME",title:"BREAKING: Mackenzie Jailed 200 Years For Shakahola Massacre - 190 Children Dead",img:"mackenzi.png",body:"<p>Mackenzie jailed 200 years for Shakahola Massacre. 190 children dead. Justice served.</p>"},
+"pol-ruto":{cat:"STATE HOUSE",title:"Ruto Announces Loans & 150,000 Internships",img:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800",body:"<p>Ruto announces loans and 150,000 internships for youth.</p>"},
+"pol-makueni":{cat:"COUNTY",title:"Bungoma Roads: MCA Demands Action",img:"https://images.unsplash.com/photo-1465447142348-e9952c393450?w=800",body:"<p>Bungoma roads: MCA demands action on bad roads.</p>"},
+"sport-kipyegon":{cat:"RUGBY",title:"Kenya Wins First Olympic Gold In Women's Rugby Sevens",img:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800",body:"<p>Kenya wins first Olympic gold in Women's Rugby Sevens. Historic win!</p>"},
+"sport-kabarnet":{cat:"BASKETBALL",title:"Kabarnet High Wins Rift Valley Basketball Final",img:"https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800",body:"<p>Kabarnet High wins Rift Valley Basketball Final.</p>"},
+"biz-mpesa":{cat:"M-PESA",title:"M-Pesa Hits 60M Users - Kenyans Want Cheaper Fuliza",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",body:"<p>M-Pesa hits 60M users. Kenyans want cheaper Fuliza.</p>"},
+"biz-mango":{cat:"FARMING",title:"Makueni Mango Farmers Earn More - But Middlemen Eat Profit",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=800",body:"<p>Makueni mango farmers earn more, but middlemen eat profit.</p>"},
+"world-usa":{cat:"USA",title:"US Midterms Shock Trump - Democrats Win Senate",img:"https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=800",body:"<p>US Midterms shock Trump - Democrats win Senate.</p>"},
+"world-uk":{cat:"UK",title:"UK Announces New Visa Rules For Kenyan Students",img:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800",body:"<p>UK announces new visa rules for Kenyan students.</p>"},
+"world-china":{cat:"CHINA",title:"China Launches Fastest Train - Nairobi To Mombasa In 2 Hours Dream?",img:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800",body:"<p>China launches fastest train. Could Nairobi to Mombasa be 2 hours one day?</p>"},
+"feat-mambo":{cat:"EDITOR'S PICK",title:"From Bungoma To Nairobi: What determination leads to in a career",img:"About uss.png",body:"<p>From Bungoma to Nairobi: what determination leads to in a career.</p>"},
+"feat-kibabii-thespians":{cat:"HUMAN STORY",title:"Kibabii young creatives who make money through set book performances",img:"main.jpg",body:"<p>Kibabii young creatives make money through set book performances.</p>"},
+"feat-harvard":{cat:"EDUCATION",title:"Girl From Bungoma Gets B+ And Joins Harvard",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800",body:"<p>Girl from Bungoma gets B+ and joins Harvard. Inspiring story.</p>"}
+};
+const INFOS={
+about:{cat:'ABOUT US',title:'About Mambo.ke Media - By Joshua Maundu',img:'logo.png',body:`<p><b>Mambo.ke Media</b> was founded in 2026 in Bungoma, Makueni County by <b>Joshua Maundu</b> with one phone and one dream: to tell real Kenyan stories.</p><p>We cover Politics, Sports, Business, Entertainment, Tech, Health, Education, World News and Human Stories. From Bungoma to the world.</p><p>Contact: maundujoshua512@gmail.com | +254 710 106 060</p>`},
+team:{cat:'OUR TEAM',title:'Our Team - Mambo.ke Media',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800',body:`<p><b>Founder & Editor-in-Chief:</b> Joshua Maundu - Bungoma</p><p><b>Reporters:</b> Community reporters in Nairobi, Makueni, Kabarnet, Mombasa and Kisumu.</p><p>Want to join? Send your name + county to maundujoshua512@gmail.com</p>`},
+contact:{cat:'CONTACT US',title:'Contact Mambo.ke - Send Us A Story Tip',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p><b>Have a story? We want it!</b></p><p>📍 Bungoma, Makueni County<br>✉️ maundujoshua512@gmail.com<br>📞 +254 710 106 060<br>💬 <a href="https://wa.me/254710106060">WhatsApp us</a></p><p>Adverts from KSh 500. Contact us.</p>`},
+advertise:{cat:'ADVERTISE',title:'Advertise With Mambo.ke - Reach Kenya',img:'https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800',body:`<p>Advertise on Mambo.ke. Banner 1 week KSh 1,000 | Story feature KSh 1,500 | Interview KSh 2,000</p><p>Contact: maundujoshua512@gmail.com | WhatsApp +254 710 106 060</p>`},
+privacy:{cat:'PRIVACY',title:'Privacy Policy - Mambo.ke Media',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p>We respect your privacy. We do not sell your data. Comments are stored only on your phone.</p>`},
+terms:{cat:'TERMS',title:'Terms Of Use - Mambo.ke Media',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p>All stories on Mambo.ke are for information and entertainment. Do not copy without credit.</p>`}
+};
+let currentStory='';
+const breakingNews=[{text:"Mombasa Birthday Tragedy: Chunna, 32, Bedridden 9 Months - Family Demands Justice",story:"news-mombasa"},{text:"BREAKING: Mackenzie Jailed 200 Years For Shakahola Massacre - 190 Children Dead",story:"news-mackenzie"},{text:"Kalonzo Revives Raila Canaan Dream In Migori - 2027 Heats Up",story:"story-main"},{text:"Inflation Hits 7.3% - Fuel & Unga Prices Up",story:"story-inflation"},{text:"Ebola In Kenya: 9 Cases - What You Must Know",story:"health-ebola"}];
+let breakingIndex=0, breakingTimer=null;
+function showBreaking(i){breakingIndex=i;var el=document.getElementById('breakingText'); if(el) el.textContent=breakingNews[i].text;}
+function nextBreaking(){showBreaking((breakingIndex+1)%breakingNews.length);}
+function openBreaking(){openStory(breakingNews[breakingIndex].story);}
+function restartBreaking(){clearInterval(breakingTimer);breakingTimer=setInterval(nextBreaking,4000);} restartBreaking();
+function showPage(name,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));var pg=document.getElementById('page-'+name); if(pg) pg.classList.add('active'); document.querySelectorAll('.menu a').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); window.scrollTo(0,0);}
+function openStory(id){var s=STORIES[id]; if(!s){alert('Story not found: '+id); return;} currentStory=id; document.getElementById('storyCat').textContent='DIGITAL MEDIA • '+s.cat; document.getElementById('storySmall').textContent=s.cat; document.getElementById('storyTitle').textContent=s.title; var img=document.getElementById('storyImg'); img.src=s.img; img.onerror=function(){this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800'}; document.getElementById('storyBody').innerHTML=s.body; var m=document.getElementById('storyModal'); m.style.display='block'; document.body.style.overflow='hidden'; m.scrollTop=0; loadComments(document.querySelector('.comment-box')); document.querySelector('.comment-form').style.display='none';}
+function openInfo(key){var s=INFOS[key]; if(!s) return; currentStory='info-'+key; document.getElementById('storyCat').textContent='MAMBO.KE • '+s.cat; document.getElementById('storySmall').textContent=s.cat; document.getElementById('storyTitle').textContent=s.title; document.getElementById('storyImg').src=s.img; document.getElementById('storyBody').innerHTML=s.body; var m=document.getElementById('storyModal'); m.style.display='block'; document.body.style.overflow='hidden'; m.scrollTop=0;}
+function closeStory(){document.getElementById('storyModal').style.display='none'; document.body.style.overflow='auto';}
+function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('storyTitle').textContent+' - Read on Mambo.ke 👉 '+location.href),'_blank');}
+function toggleComments(btn){var form=btn.closest('.comment-box').querySelector('.comment-form'); form.style.display=form.style.display==='none'?'block':'none';}
+function postComment(btn){var box=btn.closest('.comment-box'); var name=box.querySelector('.comment-name').value.trim()||'Anonymous'; var text=box.querySelector('.comment-text').value.trim(); if(!text){alert('Write a comment first!');return;} var key='comments_'+currentStory; var comments=JSON.parse(localStorage.getItem(key)||'[]'); comments.unshift({name:name,text:text,time:new Date().toLocaleString()}); localStorage.setItem(key,JSON.stringify(comments)); box.querySelector('.comment-text').value=''; loadComments(box); alert('Comment posted! Asante!');}
+function loadComments(box){if(!box) return; var key='comments_'+currentStory; var comments=JSON.parse(localStorage.getItem(key)||'[]'); var c=box.querySelector('.c-count'); if(c) c.textContent=comments.length; var l=box.querySelector('.comment-list'); if(l) l.innerHTML=comments.map(x=>`<div class="comment-item"><b>${x.name}</b> <small style="color:gray">• ${x.time}</small><p>${x.text}</p></div>`).join('');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStory();});
+function updateLive(){var d=new Date(); var el=document.getElementById('liveBar'); if(el) el.textContent=d.toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • '+d.toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'})+' • Nairobi 22°C';} updateLive(); setInterval(updateLive,30000);
+</script>
+</body></html>

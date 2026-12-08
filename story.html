@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakaja Joins ODM - Mambo.ke</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#0f172a}
+body.dark{background:#000;color:#fff}
+.topbar{background:#0f172a;color:white;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:4px solid #facc15;position:sticky;top:0}
+.topbar img{width:46px;height:46px;object-fit:cover;object-position:top center;border-radius:12px;border:2px solid #facc15}
+.topbar small{color:#facc15;font-size:11px}
+.theme-btn{margin-left:auto;background:#facc15;border:none;padding:9px 15px;border-radius:20px;font-weight:900;cursor:pointer}
+.back-btn{background:white;color:black;padding:9px 14px;border-radius:20px;font-weight:900;text-decoration:none;font-size:13px}
+.reader{max-width:720px;margin:20px auto;background:white;border-radius:22px;overflow:hidden}
+body.dark .reader{background:#0a0a0a;border:2px solid #facc15;color:white}
+.reader img.main{width:100%;height:320px;object-fit:cover;display:block}
+.content{padding:26px}
+.content h1{font-size:26px;line-height:1.2}
+.content p{line-height:1.9;font-size:17px;color:#334155}
+body.dark .content p{color:#e2e8f0}
+.controls button{padding:11px 18px;border-radius:20px;border:none;font-weight:800;cursor:pointer;margin:5px 5px 0 0}
+.share{background:#facc15}.close{background:#dc2626;color:white}.font{background:#0f172a;color:white}
+body.dark .font{background:white;color:black}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img src="logo.png" alt="Mambo.ke">
+  <div><b>MAMBO.KE</b><br><small>DIGITAL MEDIA • POLITICS</small></div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+  <a href="politics.html" class="back-btn">← Back</a>
+</div>
+<div class="reader">
+  <img class="main" src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800">
+  <div class="content">
+    <small style="color:#dc2626;font-weight:800">POLITICS • NAIROBI</small>
+    <h1>Sakaja Joins ODM - What It Means For 2027</h1>
+    <div style="color:#64748b;font-size:12px;margin-bottom:15px">By Mambo.ke Team • 2 hours ago • 3.4k views</div>
+    <div id="storyBody">
+      <p><b>NAIROBI -</b> Sakaja's move to ODM is not just about one man. It is about 2027 elections.</p>
+      <p>If Sakaja stays in ODM, he could get support from Raila Odinga's supporters in Nairobi. That would make him very strong in 2027.</p>
+      <p>But some people say this is risky. UDA still has many supporters in Nairobi, especially in Embakasi and Westlands.</p>
+      <p>For now, Nairobi is watching. The next few weeks will show if other leaders will follow Sakaja.</p>
+    </div>
+    <div style="margin-top:20px">
+      <button class="share" onclick="alert('Link copied! Share on WhatsApp')">↗ Share</button>
+      <button class="font" onclick="changeFont(1)">A+ Bigger</button>
+      <button class="font" onclick="changeFont(-1)">A- Smaller</button>
+      <button class="close" onclick="location.href='politics.html'">✕ Close</button>
+    </div>
+    <p style="font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #ddd;padding-top:10px">© 2026 Mambo.ke Digital Media • Made in Mtito Andei, Makueni</p>
+  </div>
+</div>
+<script>
+let fs=17;
+function toggleTheme(){const b=document.body;const btn=document.getElementById('themeBtn');if(b.classList.contains('dark')){b.classList.remove('dark');btn.innerText='🌙 Dark';}else{b.classList.add('dark');btn.innerText='☀️ Light';}}
+function changeFont(d){fs+=d*2;if(fs<12)fs=12;if(fs>26)fs=26;document.querySelectorAll('#storyBody p').forEach(p=>p.style.fontSize=fs+'px');}
+</script>
+</body>
+</html>
