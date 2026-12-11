@@ -6,15 +6,21 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
 <link rel="apple-touch-icon" href="/logo.png">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mambo.ke">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>Mambo.ke Media - Stay informed, engaged and entertained</title>
 <meta name="description" content="Mambo.ke Media - Politics, Sports, Business, Entertainment, Tech and World News, Health, Education and Feature Stories from Bungoma to the world.">
 <meta name="author" content="Joshua Maundu">
 <meta name="keywords" content="Mambo.ke, Joshua Maundu, Bungoma news, Kenya news, Makueni news, Nairobi news, Kenya health news, Kenya education news">
-<link rel="canonical" href="https://joshuamaundu-digitalmedia.netlify.app/">
+<link rel="canonical" href="https://mambokedigitalnewspaper.online/">
 <meta property="og:title" content="Mambo.ke Media - By Joshua Maundu">
 <meta property="og:description" content="Stay informed, engaged and entertained. From Bungoma to the world.">
-<meta property="og:url" content="https://joshuamaundu-digitalmedia.netlify.app/">
+<meta property="og:url" content="https://mambokedigitalnewspaper.online/">
 <meta property="og:type" content="website">
 <style>
 .wa-share{background:#25D366;color:white}
@@ -131,18 +137,7 @@ a:focus,button:focus,.card:focus{outline:3px solid #facc15;outline-offset:3px}
 .page .card{transition:transform .45s ease, box-shadow .45s ease, opacity .45s ease !important;animation:mamboFadeUp .6s ease both !important}
 .page .card:active{transform:scale(.97) !important}
 @keyframes mamboFadeUp{from{opacity:0; transform:translateY(18px) scale(.98)}to{opacity:1; transform:translateY(0) scale(1)}}
-.page:not(#page-home) div[style*="grid-template-columns"]{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(250px,1fr)) !important;overflow:visible !important;gap:15px !important;padding:0 4px 12px 4px !important}
-
-.page:not(#page-home) div[style*="grid-template-columns"] .card{min-width:0 !important;max-width:none !important;width:100% !important}
-.page:not(#page-home) div[style*="grid-template-columns"] .card img{width:100% !important;height:150px !important;object-fit:cover !important}
-@media (max-width:480px){
-.page:not(#page-home) div[style*="grid-template-columns"]{display:flex !important;flex-direction:column !important;overflow-x:hidden !important;overflow-y:auto !important;scroll-snap-type:y mandatory !important;gap:16px !important;padding:0 10px 20px 10px !important}
-.page:not(#page-home) div[style*="grid-template-columns"] .card{min-width:0 !important;max-width:100% !important;width:100% !important}
-.page:not(#page-home) div[style*="grid-template-columns"] .card img{height:240px !important}
-.page:not(#page-home) div[style*="grid-template-columns"] .card .card-content{padding:12px !important}
-.page:not(#page-home) div[style*="grid-template-columns"] .card .card-content p{font-size:15px !important;line-height:1.4 !important}
-#page-home .card{scroll-snap-align:start !important}
-}
+#page-home .card{scroll-snap-align:start!important}
 
 /* MAMBO.KE EDITORIAL DESIGN UPDATE */
 :root{--ink:#101827;--gold:#f5bd25;--paper:#fffdf7;--soft-blue:#eaf4ff;--soft-gold:#fff7df;--soft-green:#eaf8ef;--soft-pink:#fff0f6}
@@ -307,7 +302,7 @@ a:focus,button:focus,.card:focus{outline:3px solid #facc15;outline-offset:3px}
 .byline{font-family:Arial,sans-serif;font-size:13px;color:#64748b;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;padding:10px 0;margin-bottom:6px}
 .byline span{color:#94a3b8;font-weight:400}
 .story-divider{text-align:center;color:#dc2626;letter-spacing:6px;font-size:10px;margin:14px 0;border-bottom:1px solid #e5e7eb;padding-bottom:14px}
-#storyBody p{font-size:18px;line-height:1.8;color:#334155;margin-bottom:16px}
+#storyBody p{font-size:var(--mambo-reader-font,18px);line-height:1.8;color:#334155;margin-bottom:16px}
 #storyBody p:first-of-type::first-letter{font-size:52px;float:left;line-height:1;padding:4px 8px 0 0;color:#dc2626;font-weight:900}
 .story-page.dark #storyBody p{color:#cbd5e1}
 #storyBody h3{font-family:Arial,sans-serif;font-size:19px;margin:22px 0 10px;border-left:4px solid #dc2626;padding-left:10px}
@@ -383,6 +378,72 @@ a:focus,button:focus,.card:focus{outline:3px solid #facc15;outline-offset:3px}
 @media(max-width:700px){
   .subscribe-strip{justify-content:center;margin:8px 0 12px;padding:4px 10px;}
 }
+
+/* MAMBO.KE PREMIUM MEMBER EXPERIENCE */
+:root{--mambo-ink:#101827;--mambo-deep:#091321;--mambo-gold:#f5c542;--mambo-red:#c62828;--mambo-paper:#fffdf8}
+.mambo-header-auth{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f7d66b,#f3bd32);color:#111827;border:1px solid #ffe59a;border-radius:999px;padding:10px 17px;font-weight:900;letter-spacing:.1px;cursor:pointer;box-shadow:0 5px 15px #0003;transition:transform .2s,box-shadow .2s}
+.mambo-header-auth:hover{transform:translateY(-2px);box-shadow:0 9px 20px #0004}
+.mambo-floating-auth{position:fixed;right:22px;bottom:22px;z-index:9990;display:flex;align-items:center;gap:9px;padding:13px 19px;border:1px solid #ffe39a;border-radius:999px;background:linear-gradient(135deg,#f8d66c,#f2bb30);color:#111827;font-weight:900;font-size:14px;box-shadow:0 10px 30px #07111f55;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.mambo-floating-auth:hover{transform:translateY(-3px);box-shadow:0 14px 34px #07111f66}
+.mambo-floating-auth .auth-dot{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#fff;flex:0 0 30px}.mambo-floating-auth .auth-dot img{width:100%;height:100%;object-fit:contain;display:block}
+.member-overlay{z-index:10050;padding:20px;background:rgba(3,10,22,.82);backdrop-filter:blur(12px)}
+.member-card-premium{display:grid;grid-template-columns: .92fr 1.08fr;width:min(100%,900px);min-height:570px;padding:0;border:0;border-radius:26px;overflow:hidden;background:var(--mambo-paper);box-shadow:0 35px 100px #0009}
+.member-visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:570px;padding:34px;color:#fff;background:linear-gradient(155deg,rgba(8,19,36,.88),rgba(8,19,36,.96)),url('main.jpg') center/cover}
+.member-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 90%,rgba(198,40,40,.38),transparent 42%),linear-gradient(135deg,transparent 45%,rgba(245,197,66,.10))}
+.member-brand,.member-visual-copy,.member-visual-foot{position:relative;z-index:1}
+.member-brand{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.1;letter-spacing:1.6px;font-weight:800}
+.member-brand img{width:54px;height:54px;object-fit:contain;border-radius:14px;background:#fff;padding:4px}
+.member-brand b{color:var(--mambo-gold);font-size:11px;letter-spacing:2px}
+.member-kicker,.member-mini-kicker{font-size:10px;font-weight:900;letter-spacing:2.2px;color:#e8bd4d}
+.member-visual-copy{max-width:390px;margin:60px 0}
+.member-visual-copy h2{font-size:clamp(36px,4.5vw,55px);line-height:1.02;letter-spacing:-2px;margin:16px 0;color:#fff}
+.member-visual-copy h2 em{font-style:normal;color:var(--mambo-gold)}
+.member-visual-copy p{max-width:330px;color:#d6deea;font-size:15px;line-height:1.8}
+.member-visual-foot{display:flex;justify-content:space-between;gap:12px;color:#c2ccda;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.member-form-side{display:flex;flex-direction:column;justify-content:center;padding:58px 54px;color:#172033}
+.member-close{z-index:3;right:17px;top:16px;width:39px;height:39px;background:#f1f3f6;color:#172033;font-size:25px;transition:background .2s,transform .2s}
+.member-close:hover{background:#f4d36f;transform:rotate(90deg)}
+.member-form-heading h2{margin:10px 0 8px;font-size:34px;line-height:1.1;letter-spacing:-1px;color:#101827}
+.member-form-heading .member-intro{margin:0;color:#667085;font-size:14px;line-height:1.7}
+.member-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:28px 0 25px;padding:5px;background:#eef1f5;border-radius:12px}
+.member-tabs button{padding:12px;border:0;border-radius:9px;background:transparent;color:#667085;font-weight:800;font-size:13px;cursor:pointer;transition:all .2s}
+.member-tabs button.active{background:#fff;color:#111827;box-shadow:0 3px 12px #10182713}
+#memberEmailForm label{display:block;margin-bottom:9px;color:#344054;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.member-input-wrap{display:flex;align-items:center;gap:11px;padding:0 15px;border:1.5px solid #d9dee7;border-radius:12px;background:#fff;transition:border .2s,box-shadow .2s}
+.member-input-wrap:focus-within{border-color:#d3a629;box-shadow:0 0 0 4px #f5c54225}
+.member-input-wrap>span{font-size:17px;color:#9aa3b2}
+#memberEmail{width:100%;min-width:0;padding:16px 0;border:0;outline:0;background:transparent;color:#101827;font-size:15px}
+#memberEmail::placeholder{color:#a6adba}
+.member-consent{align-items:flex-start;margin:16px 0;color:#667085;font-size:11px;line-height:1.55}
+.member-consent>span{display:grid;place-items:center;flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#fff3c7;color:#9a6b00;font-weight:900}
+.member-consent p{margin:0}
+.member-submit{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:19px;padding:16px 19px;border:0;border-radius:12px;background:linear-gradient(110deg,#f6d36d,#efb92e);color:#111827;font-size:13px;font-weight:900;box-shadow:0 6px 15px #d7a72d35;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.member-submit:hover{transform:translateY(-2px);box-shadow:0 10px 22px #d7a72d55}
+.member-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.member-submit b{font-size:20px}
+.member-status{min-height:20px;margin:12px 0 0;color:#18794e;font-size:12px;line-height:1.5}
+.member-status.error{color:#b42318}
+.member-assurance{display:flex;align-items:center;gap:9px;margin-top:17px;padding-top:17px;border-top:1px solid #eceff3;color:#778195;font-size:11px}
+.member-browse{align-self:flex-start;margin-top:23px;padding:0;border:0;background:none;color:#687386;font-size:12px;font-weight:700;cursor:pointer}
+.member-browse:hover{color:#9a6b00}
+.member-browse span{margin-left:5px;color:#b58a1d}
+@media(max-width:720px){
+ .member-overlay{padding:12px;align-items:center;overflow-y:auto}
+ .member-card-premium{display:block;width:min(100%,480px);min-height:0;border-radius:21px}
+ .member-visual{min-height:190px;padding:20px 22px 18px}
+ .member-brand img{width:42px;height:42px}
+ .member-visual-copy{margin:24px 0 18px}
+ .member-visual-copy h2{font-size:32px;letter-spacing:-1px;margin:8px 0}
+ .member-visual-copy p{display:none}
+ .member-visual-foot{font-size:8px}
+ .member-form-side{padding:26px 23px 24px}
+ .member-form-heading h2{font-size:27px}
+ .member-tabs{margin:19px 0}
+ .mambo-floating-auth{right:13px;bottom:14px;padding:12px 16px}
+}
+@media(max-height:720px) and (min-width:721px){.member-overlay{align-items:flex-start;overflow-y:auto}.member-card-premium{min-height:520px}.member-visual{min-height:520px}.member-form-side{padding-top:38px;padding-bottom:38px}}
+@media(prefers-reduced-motion:reduce){.mambo-header-auth,.mambo-floating-auth,.member-submit,.member-close{transition:none}}
+
 </style>
 <style>
 /* MAMBO.KE MODERN NEWSROOM LAYER — keeps the existing ink, gold and warm-paper palette */
@@ -436,7 +497,7 @@ body{background:#f5f6f8}
 @media(max-width:800px){
  .news-tools{align-items:stretch;flex-direction:column}
  .site-search{max-width:none}
- .quick-links{display:grid;grid-template-columns:repeat(3,1fr)}
+ .quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .quick-links button{padding:9px 6px;font-size:12px}
  .subscribe-panel{align-items:flex-start;flex-direction:column;padding:17px}
  .subscribe-action{align-items:flex-start}
@@ -578,14 +639,251 @@ body{background:#f5f6f8}
   #cStatus{ text-align:center; font-size:14px; margin-top:10px; min-height:20px; }
   .pill{ display:inline-block; padding:6px 12px; background:#eef2ff; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:10px; }
 </style>
+
+<style id="mambo-premium-member-design">
+.member-overlay{z-index:11000;padding:clamp(10px,3vw,30px);background:rgba(5,8,22,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.member-card{width:min(100%,920px);max-height:min(760px,calc(100dvh - 28px));overflow:auto;display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);padding:0;border:1px solid rgba(250,204,21,.55);border-radius:26px;background:#fff;box-shadow:0 32px 100px rgba(0,0,0,.48);color:#111827}
+.member-visual{position:relative;isolation:isolate;overflow:hidden;min-height:570px;padding:30px 32px 24px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(circle at 8% 10%,rgba(220,38,38,.36),transparent 36%),linear-gradient(145deg,#160f2c 0%,#111827 52%,#20244a 100%)}
+.member-visual:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent)}
+.member-visual-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.member-visual-top img{width:52px;height:52px;object-fit:cover;border:2px solid #facc15;border-radius:15px}.member-visual-top span{font-size:9px;letter-spacing:2px;font-weight:900;color:#facc15;line-height:1.5}
+.member-visual-copy{position:relative;z-index:1;margin:40px 0}.member-live{display:inline-flex;align-items:center;gap:8px;color:#facc15;font-size:10px;font-weight:900;letter-spacing:2px}.member-live i{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 5px rgba(239,68,68,.15)}
+.member-visual-copy h2{font:800 clamp(32px,4vw,47px)/1.08 Georgia,serif;letter-spacing:-1.3px;color:#fff;margin:20px 0 15px}.member-visual-copy h2 em{font-style:normal;color:#facc15}.member-visual-copy p{max-width:330px;color:#d5d9e7;font-size:14px;line-height:1.75;margin:0}.member-visual-points{display:grid;gap:12px;margin-top:30px;color:#f8fafc;font-size:12px;font-weight:700}.member-visual-points span{display:flex;gap:10px;align-items:center}.member-visual-points span:first-letter{color:#facc15}
+.member-visual-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid rgba(255,255,255,.17);padding-top:16px;color:#aeb6cc;font-size:8px;letter-spacing:1.4px;font-weight:800}.member-visual-bottom span:first-child{color:#facc15;font-size:11px}.member-orb{position:absolute;z-index:-1;border:1px solid rgba(250,204,21,.18);border-radius:50%;pointer-events:none}.member-orb-one{width:280px;height:280px;right:-145px;top:80px;box-shadow:0 0 0 28px rgba(250,204,21,.025),0 0 0 58px rgba(250,204,21,.02)}.member-orb-two{width:170px;height:170px;right:35px;bottom:-100px;background:rgba(220,38,38,.12);filter:blur(2px)}
+.member-content{position:relative;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;min-width:0}.member-close{right:18px;top:18px;width:38px;height:38px;background:#f1f3f7;color:#273044;font-size:25px;z-index:3;transition:.2s}.member-close:hover{background:#111827;color:#facc15;transform:rotate(90deg)}.member-mobile-brand{display:none}.member-kicker{display:block;color:#9a6b00;font-size:10px;letter-spacing:2.2px;font-weight:900;margin:0 42px 12px 0}.member-content h2{font:800 clamp(27px,3vw,34px)/1.12 Georgia,serif;letter-spacing:-.7px;color:#15172a;margin:0 42px 10px 0}.member-intro{font-size:13px;line-height:1.7;color:#687084;margin:0 0 25px;max-width:390px}.member-tabs{margin:0 0 24px;padding:5px;background:#f0f1f5;border:1px solid #e8eaf0;border-radius:13px;gap:5px}.member-tabs button{font-size:12px;padding:12px 10px;color:#657087;border-radius:9px;transition:.2s}.member-tabs button.active{background:#17152d;color:#facc15;box-shadow:0 5px 13px rgba(17,24,39,.16)}
+#memberEmailForm label{font-size:10px;letter-spacing:1.5px;color:#40475a;margin-bottom:9px}.member-input-wrap{position:relative}.member-input-wrap>span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px;color:#9aa2b2;pointer-events:none}#memberEmail,#memberPassword{height:52px;padding:0 15px 0 44px;border:1px solid #dfe3eb;border-radius:12px;background:#fafbfc;font:14px Arial,sans-serif;transition:.2s}#memberEmail:focus,#memberPassword:focus{border-color:#d6a900;background:#fff;box-shadow:0 0 0 4px rgba(250,204,21,.16)}
+.member-consent{font-size:11px;line-height:1.55;color:#667085;margin:14px 0 17px}.member-consent span{flex:0 0 20px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#fff6d6;color:#9a6b00}.member-consent p{margin:0}.member-submit{min-height:52px;padding:13px 17px;border-radius:12px;background:linear-gradient(100deg,#facc15,#f4b400);color:#17152d;font-size:12px;box-shadow:0 8px 18px rgba(212,158,0,.2);transition:transform .2s,box-shadow .2s}.member-submit:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(212,158,0,.28)}.member-submit b{font-size:19px}.member-status{font-size:12px;min-height:22px;margin-top:12px}.member-security{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:13px;border:1px solid #eceef3;border-radius:12px;background:#fafbfc;color:#778094}.member-security>span{color:#a87900;font-size:18px}.member-security p{margin:0;font-size:10px;line-height:1.6}.member-security strong{color:#343b4e;font-size:11px}.member-guest{align-self:flex-start;border:0;background:transparent;color:#626d80;padding:17px 0 0;font-size:11px;font-weight:700;cursor:pointer}.member-guest:hover{color:#9a6b00}.member-guest span{margin-left:5px;color:#b48600}.member-foot{display:none}
+.mambo-floating-login{position:fixed;z-index:10030;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:7px 15px 7px 8px;border:1px solid rgba(250,204,21,.85);border-radius:999px;background:linear-gradient(110deg,#17152d,#242343);color:#fff;box-shadow:0 8px 26px rgba(10,12,30,.28);font-size:12px;font-weight:900;cursor:pointer;transition:transform .2s,box-shadow .2s}.mambo-floating-login:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,12,30,.36)}.mambo-floating-login:disabled{opacity:.65;cursor:wait}.mambo-floating-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#facc15;color:#17152d;font:900 16px Georgia,serif}.mambo-floating-label{white-space:nowrap}.mambo-floating-arrow{color:#facc15;font-size:15px}.mambo-floating-login.is-signed-in{border-color:#86efac}.mambo-floating-login.is-signed-in .mambo-floating-icon{background:#86efac}
+@media(max-width:700px){.member-card{grid-template-columns:1fr;width:min(100%,480px);max-height:calc(100dvh - 18px);border-radius:20px}.member-visual{min-height:0;padding:16px 20px 14px}.member-visual-top img{width:38px;height:38px;border-radius:11px}.member-visual-top span{font-size:8px}.member-visual-copy{margin:17px 0 13px}.member-live{font-size:8px}.member-visual-copy h2{font-size:27px;margin:9px 0 7px}.member-visual-copy p{font-size:11px;line-height:1.45;max-width:360px}.member-visual-points{display:none}.member-visual-bottom{padding-top:9px;font-size:7px}.member-content{padding:24px 21px 20px}.member-close{right:12px;top:12px;width:34px;height:34px}.member-kicker{font-size:9px;margin-bottom:8px}.member-content h2{font-size:26px;margin-right:35px}.member-intro{font-size:12px;margin-bottom:16px}.member-tabs{margin-bottom:17px}.member-tabs button{padding:10px;font-size:11px}#memberEmail{height:47px}.member-submit{min-height:47px}.member-security{margin-top:7px;padding:10px}.member-guest{padding-top:12px}.mambo-floating-login{left:12px;bottom:12px;min-height:44px;padding-right:13px}.mambo-floating-icon{width:29px;height:29px}.back-top{right:12px;bottom:12px}}
+@media(max-width:380px){.member-visual-copy h2{font-size:23px}.member-visual-copy p{font-size:10px}.member-content{padding:20px 16px 16px}.member-content h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.member-card,.member-close,.member-submit,.mambo-floating-login{transition:none!important}}
+</style>
+
+
+<style id="mambo-account-and-newsletter-fixes">
+.newsletter-email-form{width:100%;display:grid;gap:7px}.newsletter-email-form label{font-size:10px;font-weight:900;letter-spacing:1px;color:#facc15}.newsletter-email-row{display:flex;gap:7px;align-items:stretch}.newsletter-email-row input{min-width:0;width:100%;padding:11px 12px;border:1px solid #64748b;border-radius:9px;background:#fff;color:#111827;font:13px Arial,sans-serif}.newsletter-email-row .email-subscribe-cta{white-space:nowrap;box-shadow:none;padding:10px 13px}.newsletter-status{margin:0;color:#cbd5e1;font-size:10px;line-height:1.45;min-height:15px}.newsletter-status.error{color:#fecaca}.browser-alerts{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#cbd5e1;font-size:10px}.browser-alerts #webpushr-subscription-button{flex:0 0 auto}.password-input-wrap{padding-right:76px}.password-visibility{display:inline-flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;position:absolute;z-index:20;right:9px;top:50%;transform:translateY(-50%);border:0;border-radius:7px;padding:7px 9px;background:#eef2f7;color:#273044;font-size:11px;font-weight:800;cursor:pointer;pointer-events:auto;touch-action:manipulation;min-width:42px;min-height:32px} .password-input-wrap #memberPassword{padding-right:82px}.forgot-password-link{display:block;margin:9px 0 0 auto;border:0;background:none;color:#946c00;font-size:11px;font-weight:800;text-decoration:underline;cursor:pointer}.password-recovery-panel{margin-top:14px;padding:15px;border:1px solid #e5e7eb;border-radius:13px;background:#fafafa}.password-recovery-panel h3{margin:0 0 6px;font:800 18px Georgia,serif;color:#111827}.password-recovery-panel p{margin:0 0 12px;color:#64748b;font-size:12px;line-height:1.5}.password-recovery-panel label{display:block;margin:12px 0 6px;color:#40475a;font-size:10px;font-weight:900;letter-spacing:1px}.recovery-input{display:block;width:100%;height:44px;padding:10px 12px;border:1px solid #d5dbe5;border-radius:9px;background:#fff;color:#111827;font:14px Arial,sans-serif}.recovery-password-row{display:flex;gap:6px}.recovery-password-row .recovery-input{flex:1;min-width:0}.recovery-password-row button{border:1px solid #d5dbe5;border-radius:8px;background:#eef2f7;padding:0 10px;font-size:11px;font-weight:800}.password-recovery-panel .member-submit{margin-top:12px;width:100%}.mambo-floating-auth[hidden]{display:none!important}.mambo-header-auth.is-signed-in{max-width:min(48vw,340px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#f8e6a4;color:#101827}
+@media(max-width:600px){.newsletter-email-row{flex-direction:column}.newsletter-email-row .email-subscribe-cta{width:100%}.browser-alerts{align-items:flex-start;flex-direction:column}.mambo-header-auth.is-signed-in{max-width:42vw;padding:9px 10px;font-size:10px}}
+</style>
+
+
+<style id="mambo-mobile-account-navigation-polish">
+/* Reader account: keep the signed-in email readable on every screen. */
+#mamboAccountStrip{display:none;align-items:center;gap:10px;min-width:0;padding:9px 16px;background:#fffdf5;border-bottom:1px solid #e8d9a8;color:#101827}
+#mamboAccountStrip.visible{display:flex}
+#mamboAccountStrip .account-strip-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;background:#172033;border:2px solid #facc15}
+#mamboAccountStrip .account-strip-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+#mamboAccountStrip strong{font-size:11px;letter-spacing:.7px;color:#8a6500}
+#mamboAccountStrip span{display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;color:#101827;font-size:13px;font-weight:800;line-height:1.35}
+#mamboAccountStrip button{margin-left:auto;flex:0 0 auto;border:1px solid #d6bd69;border-radius:8px;background:#fff;color:#172033;padding:7px 10px;font-size:11px;font-weight:800}
+.mambo-header-auth.is-signed-in{max-width:min(38vw,290px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff1bd;color:#101827;border:1px solid #d9b84e}
+.mambo-header-auth.is-signed-in img{width:25px;height:25px;flex:0 0 25px;object-fit:cover;border-radius:50%}
+.mambo-profile-overlay{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,10,22,.72);backdrop-filter:blur(8px)}
+.mambo-profile-overlay.open{display:flex;animation:memberFade .18s ease}
+.mambo-profile-card{position:relative;width:min(100%,430px);max-height:calc(100dvh - 28px);overflow:auto;padding:26px;border:1px solid #e6d18b;border-radius:20px;background:#fffdf7;color:#101827;box-shadow:0 25px 80px #0006}
+.mambo-profile-close{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#eef2f7;color:#172033;font-size:22px;cursor:pointer}
+.mambo-profile-head{display:flex;align-items:center;gap:14px;padding-right:32px}
+#mamboProfileAvatar{width:68px;height:68px;flex:0 0 68px;border:3px solid #facc15;border-radius:50%;object-fit:cover;background:#172033}
+.mambo-profile-head h2{margin:0 0 5px;font:800 22px Georgia,serif;color:#101827}
+.mambo-profile-head p{margin:0;color:#344054;font-size:12px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
+.mambo-profile-email{margin:19px 0 14px;padding:13px;border-radius:11px;background:#f1f5f9;border:1px solid #dbe2ea}
+.mambo-profile-email small{display:block;margin-bottom:5px;color:#8a6500;font-size:10px;font-weight:900;letter-spacing:1px}
+.mambo-profile-email strong{display:block;color:#101827;font-size:13px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
+.mambo-profile-photo{display:grid;gap:8px;margin:15px 0}
+.mambo-profile-photo label{font-size:11px;font-weight:900;color:#344054}
+.mambo-profile-photo input{width:100%;padding:10px;border:1px solid #d6dce5;border-radius:9px;background:#fff;color:#172033;font-size:12px}
+.mambo-profile-photo p{margin:0;color:#64748b;font-size:10px;line-height:1.5}
+.mambo-profile-actions{display:flex;gap:9px;margin-top:18px}
+.mambo-profile-actions button{flex:1;min-height:43px;border:0;border-radius:10px;padding:10px;font-size:12px;font-weight:900;cursor:pointer}
+#mamboProfileSignOut{background:#111827;color:#facc15}
+#mamboProfileDone{background:#facc15;color:#111827}
+@media(max-width:700px){
+ .header-top{gap:8px;padding:11px 10px;min-height:68px}
+ .header-top>div:first-child{gap:7px!important;min-width:0}
+ .header-top h1{font-size:clamp(14px,4vw,18px);white-space:nowrap}
+ .header-top small{font-size:9px}
+ .header-top>div:last-child{gap:6px!important;flex:0 0 auto}
+ .header-top #installAppBtn{padding:7px!important;font-size:10px}
+ .hamburger{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:0!important;font-size:21px!important;position:relative;z-index:110}
+ .mambo-header-auth{max-width:31vw;padding:8px 9px;font-size:10px;min-height:38px}
+ .mambo-header-auth.is-signed-in{max-width:31vw;padding:7px 8px;font-size:9px}
+ /* Keep category tabs visible in one horizontal row; the hamburger expands them. */
+ #mainMenu,.menu{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:8px 10px!important;white-space:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-height:54px;transition:max-height .24s ease,padding .24s ease}
+ #mainMenu::-webkit-scrollbar{display:none}
+ #mainMenu a,.menu a{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:9px 12px!important;font-size:10px!important;line-height:1.2!important}
+ #mainMenu.show,.menu.show{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;max-height:260px;padding:10px!important;box-shadow:0 8px 18px #0003}
+ #mainMenu.show a,.menu.show a{white-space:normal;max-width:100%}
+ #mamboAccountStrip{padding:8px 11px}
+ #mamboAccountStrip span{font-size:12px}
+ .mambo-profile-card{padding:23px 19px}
+}
+@media(max-width:360px){
+ .header-top h1{font-size:13px}
+ .header-top small{font-size:8px}
+ .mambo-header-auth,.mambo-header-auth.is-signed-in{max-width:27vw;font-size:9px;padding:7px 6px}
+ .hamburger{flex-basis:36px;width:36px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){#mainMenu,.menu,.mambo-profile-overlay{transition:none!important;animation:none!important}}
+</style>
+
+
+<style id="mambo-single-profile-button-responsive">
+/* One clear profile control beside the hamburger; no duplicate email strip. */
+#mamboAccountStrip{display:none!important}
+#mamboAuthButton.mambo-profile-trigger{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;
+  width:42px;height:42px;min-width:42px;min-height:42px;padding:3px!important;
+  border:2px solid #facc15;border-radius:50%;background:#172033;color:#fff;
+  box-shadow:0 2px 8px #0003;cursor:pointer;overflow:hidden;
+}
+#mamboAuthButton.mambo-profile-trigger img{
+  display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;
+  background:#263449;
+}
+#mamboAuthButton.mambo-profile-trigger:focus-visible{
+  outline:3px solid #facc15;outline-offset:3px;
+}
+#mamboAuthButton.mambo-profile-trigger.is-signed-in{border-color:#86efac;background:#172033}
+@media(max-width:700px){
+  .header-top>div:last-child{gap:7px!important}
+  #mamboAuthButton.mambo-profile-trigger{flex-basis:38px;width:38px;height:38px;min-width:38px;min-height:38px}
+  .hamburger{flex-basis:38px;width:38px;height:38px}
+}
+@media(max-width:380px){
+  #mamboAuthButton.mambo-profile-trigger{flex-basis:35px;width:35px;height:35px;min-width:35px;min-height:35px}
+  .hamburger{flex-basis:35px;width:35px;height:36px}
+}
+</style>
+
+
+<style id="mambo-final-header-layout">
+/* Consistent profile label on desktop and compact date/menu row on phones. */
+#mamboAuthButton.mambo-profile-trigger{width:auto;min-width:0;flex:0 0 auto;height:42px;padding:3px 11px 3px 3px!important;display:inline-flex;flex-direction:row;gap:8px;border-radius:24px}
+#mamboAuthButton.mambo-profile-trigger img{width:34px;height:34px;flex:0 0 34px}
+.mambo-profile-label{display:inline-block;color:#fff;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;padding-right:2px}
+.mambo-date-menu-row{display:flex;align-items:stretch;gap:7px;background:#020617;padding:0 9px}
+.mambo-date-menu-row .live-bar{flex:1;min-width:0;text-align:center;padding:9px 5px;font-size:12px;line-height:1.35}
+.mambo-date-menu-row .hamburger{display:none}
+@media(max-width:700px){
+ .header-top{min-height:62px;padding:8px 10px}
+ .header-top>div:last-child{gap:7px!important}
+ #mamboAuthButton.mambo-profile-trigger{height:36px;padding:2px 9px 2px 2px!important;gap:6px}
+ #mamboAuthButton.mambo-profile-trigger img{width:30px;height:30px;flex-basis:30px}
+ .mambo-profile-label{font-size:11px}
+ .mambo-date-menu-row{align-items:center;gap:7px;padding:4px 9px}
+ .mambo-date-menu-row .live-bar{padding:5px 2px;font-size:10px;text-align:left}
+ .mambo-date-menu-row .hamburger{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:32px;padding:0!important;font-size:18px!important;border-radius:7px;position:relative;z-index:110}
+}
+@media(max-width:360px){
+ #mamboAuthButton.mambo-profile-trigger{height:34px;gap:5px;padding-right:7px!important}
+ #mamboAuthButton.mambo-profile-trigger img{width:28px;height:28px;flex-basis:28px}
+ .mambo-profile-label{font-size:10px}
+ .mambo-date-menu-row .live-bar{font-size:9px}
+ .mambo-date-menu-row .hamburger{flex-basis:31px;width:31px;height:30px}
+}
+</style>
+
+
+<style id="mambo-entry-and-display-name-polish">
+#memberDisplayName{width:100%;min-width:0;height:52px;padding:0 15px 0 44px;border:1px solid #dfe3eb;border-radius:12px;background:#fafbfc;color:#101827;font:14px Arial,sans-serif;outline:0}
+#memberDisplayName:focus{border-color:#d6a900;background:#fff;box-shadow:0 0 0 4px rgba(250,204,21,.16)}
+.mambo-profile-name-editor{margin:14px 0;padding:13px;border:1px solid #e2e8f0;border-radius:11px;background:#f8fafc}
+.mambo-profile-name-editor label{display:block;margin-bottom:8px;color:#344054;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.mambo-profile-name-row{display:flex;gap:8px;align-items:center}
+.mambo-profile-name-row input{min-width:0;flex:1;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#101827;font:14px Arial,sans-serif}
+.mambo-profile-name-row button{flex:0 0 auto;padding:11px 13px;border:0;border-radius:8px;background:#111827;color:#facc15;font-size:11px;font-weight:800;cursor:pointer}
+.mambo-profile-name-editor>small{display:block;margin-top:7px;color:#64748b;font-size:10px}
+@media(max-width:600px){#memberDisplayName{height:47px}.mambo-profile-name-row{align-items:stretch;flex-direction:column}.mambo-profile-name-row button{width:100%}}
+</style>
+
+<style id="mambo-reader-experience">
+.top-subscribe-trigger{border:0;border-radius:999px;background:#facc15;color:#111827;font-weight:900;padding:11px 20px;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.16)}.mambo-date-menu-row{justify-content:space-between;align-items:center;min-height:44px}.mambo-date-menu-row .live-bar{display:none!important}
+.subscribe-strip{display:none;position:fixed;inset:0;z-index:15000;background:rgba(2,6,23,.48);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:18px}.subscribe-strip.newsletter-open{display:flex}.subscribe-panel{position:relative;width:min(100%,1320px)!important;max-width:1320px!important;min-height:190px;margin:0 auto!important;padding:24px 30px!important;gap:24px!important;border-radius:15px!important;box-shadow:0 24px 80px #0008!important}.newsletter-popup-close{position:absolute;right:10px;top:8px;border:0;border-radius:50%;width:34px;height:34px;background:#fff;color:#111827;font-size:25px;cursor:pointer;z-index:2}
+.home-read-more-card{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px!important;margin-bottom:10px;min-height:94px}.home-read-more-copy{flex:1;min-width:0}.home-read-more-copy p{margin:6px 0;font-weight:800;line-height:1.35}.home-read-more-thumb{display:block;flex:0 0 104px;width:104px;height:76px;object-fit:cover;border-radius:7px;margin:0!important}.mambo-user-settings{margin:17px 0;padding:15px;border:1px solid #dbe2ea;border-radius:12px;background:#f8fafc;display:grid;gap:8px}.mambo-user-settings h3{margin:0 0 4px;color:#101827;font:800 17px Georgia,serif}.mambo-user-settings label{font-size:11px;font-weight:800;color:#344054}.mambo-user-settings select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#101827}.mambo-user-settings .mambo-setting-check{display:flex;align-items:center;gap:8px}.mambo-user-settings p{font-size:10px;color:#64748b;margin:0}.story-box{max-width:980px}.story-box img.main{float:none;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin:0 0 14px;border-radius:4px}.story-caption{text-align:center;clear:both}.story-content:after{content:none}
+body.mambo-site-dark{background:#0b1220!important;color:#e5e7eb!important}body.mambo-site-dark .page,body.mambo-site-dark .card,body.mambo-site-dark .section,body.mambo-site-dark .news-tools{background:#111c2e!important;color:#e5e7eb!important}body.mambo-site-dark .card p,body.mambo-site-dark .card h2,body.mambo-site-dark .section h3{color:#e5e7eb!important}body.mambo-site-dark .mambo-profile-card{background:#111c2e;color:#e5e7eb}body.mambo-site-dark .mambo-user-settings{background:#1e293b;border-color:#475569}body.mambo-site-dark .mambo-user-settings h3,body.mambo-site-dark .mambo-user-settings label{color:#f8fafc}
+@media(max-width:700px){.top-subscribe-trigger{padding:10px 15px;font-size:13px}.subscribe-panel{width:100%!important;max-width:100%!important;min-height:0;padding:20px 18px!important;max-height:90dvh;overflow:auto}.home-read-more-card{gap:9px;padding:10px!important;min-height:82px}.home-read-more-thumb{flex-basis:60px;width:60px;height:45px}.mambo-user-settings{padding:12px}}
+
+.home-read-more-card{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}.home-read-more-thumb{order:1;display:block;flex:0 0 104px;width:104px;height:76px;object-fit:cover;border-radius:7px;margin:0 12px 0 0!important}.home-read-more-copy{order:2;flex:1 1 auto;min-width:0}.subscribe-strip.newsletter-open{display:flex!important}.subscribe-strip.newsletter-open .subscribe-panel{width:min(100%,1320px)!important;max-width:1320px!important}.reader-bottom-nav{display:none}.mambo-reduce-motion *, .mambo-reduce-motion *:before,.mambo-reduce-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(max-width:700px){.reader-bottom-nav{position:fixed;z-index:500;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:4px;padding:7px 5px;background:#101827;color:#fff;border:1px solid #334155;border-radius:16px;box-shadow:0 8px 28px #0005}.reader-bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#facc15;font-size:19px;font-weight:900;padding:4px}.reader-bottom-nav span{font:700 9px Arial,sans-serif;color:#fff}.back-top{bottom:82px!important}body{padding-bottom:66px}}
+</style>
+
+
+<style id="mambo-loading-and-developing-stories">
+/* Developing stories label and clean text-only side cards */
+.developing-stories-heading{
+  display:flex!important;visibility:visible!important;align-items:center;gap:9px;
+  width:100%;box-sizing:border-box;position:relative;
+  margin:0 0 10px;padding:12px 14px;
+  background:#101827;color:#fff;border-left:4px solid #f5bd25;
+  border-radius:8px;font-size:13px;font-weight:900;letter-spacing:1.15px;
+}
+.developing-pulse{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ef4444;
+  box-shadow:0 0 0 0 rgba(239,68,68,.55);animation:developingPulse 1.6s infinite}
+@keyframes developingPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+#page-home .main .right .home-side-thumb{display:none!important}
+
+/* Mambo.ke branded first-load screen */
+#mambo-page-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d3556 0%,#101827 48%,#080e19 100%);
+  color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#mambo-page-loader.mambo-loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#mambo-page-loader .loader-media{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.32}
+#mambo-page-loader .loader-media i{position:absolute;display:block;border:1px solid rgba(245,189,37,.32);
+  border-radius:50%;animation:loaderDrift 8s ease-in-out infinite}
+#mambo-page-loader .loader-media i:nth-child(1){width:220px;height:220px;left:8%;top:18%}
+#mambo-page-loader .loader-media i:nth-child(2){width:330px;height:330px;right:5%;bottom:8%;animation-delay:-2s}
+#mambo-page-loader .loader-media i:nth-child(3){width:120px;height:120px;right:20%;top:12%;animation-delay:-4s}
+#mambo-page-loader .loader-media i:nth-child(4){width:170px;height:170px;left:24%;bottom:-70px;animation-delay:-1s}
+#mambo-page-loader .loader-media:before,#mambo-page-loader .loader-media:after{content:"";position:absolute;left:-15%;width:130%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,189,37,.55),transparent);animation:loaderSweep 5s linear infinite}
+#mambo-page-loader .loader-media:before{top:32%}
+#mambo-page-loader .loader-media:after{top:70%;animation-delay:-2.5s}
+#mambo-page-loader .loader-inner{position:relative;z-index:1;width:min(88%,440px);text-align:center;padding:34px 24px}
+#mambo-page-loader .loader-mark{width:86px;height:86px;margin:0 auto 17px;
+  display:block;object-fit:contain;background:transparent;border:0;border-radius:0;
+  filter:drop-shadow(0 0 7px rgba(245,189,37,.75)) drop-shadow(0 0 19px rgba(245,189,37,.5));
+  animation:loaderMark 2.2s ease-in-out infinite}
+#mambo-page-loader .loader-brand{font-size:clamp(23px,5vw,31px);font-weight:950;letter-spacing:1.5px;margin:0}
+#mambo-page-loader .loader-brand span{color:#f5bd25}
+#mambo-page-loader .loader-tagline{margin:11px 0 23px;color:#dbe5f2;font-size:13px;letter-spacing:.5px;
+  animation:taglineReveal 1.1s ease both}
+#mambo-page-loader .loader-track{height:3px;width:150px;margin:0 auto;background:rgba(255,255,255,.16);overflow:hidden;border-radius:9px}
+#mambo-page-loader .loader-track:after{content:"";display:block;width:42%;height:100%;background:#f5bd25;border-radius:9px;
+  animation:loaderProgress 1.35s ease-in-out infinite}
+#mambo-page-loader .loader-caption{margin-top:13px;font-size:10px;letter-spacing:2px;color:#9fb0c5;text-transform:uppercase}
+@keyframes loaderDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-16px,0) scale(1.06)}}
+@keyframes loaderSweep{0%{transform:translateX(-35%)}100%{transform:translateX(35%)}}
+@keyframes loaderMark{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes taglineReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes loaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){#mambo-page-loader *,#mambo-page-loader *:before,#mambo-page-loader *:after,.developing-pulse{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
+
+<div id="mambo-page-loader" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d3556 0%,#101827 48%,#080e19 100%);color:#fff;" role="status" aria-live="polite" aria-label="Loading Mambo.ke Digital Newspaper">
+  <div class="loader-media" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="loader-inner">
+    <img class="loader-mark" src="logo.png" alt="Mambo.ke logo" fetchpriority="high">
+    <p class="loader-brand">MAMBO.KE <span>DIGITAL NEWSPAPER</span></p>
+    <p class="loader-tagline">Stay informed, engaged and entertained.</p>
+    <div class="loader-track" aria-hidden="true"></div>
+    <div class="loader-caption">Bringing the stories that matter</div>
+  </div>
+</div>
+
 <a class="skip" href="#main-content">Skip to main content →</a>
 <header class="header-top">
 <div style="display:flex;align-items:center;gap:12px"><img src="logo.png" class="logo-img" alt="Mambo.ke Media logo"><div><h1>MAMBO.KE <span>DIGITAL MEDIA</span></h1><small>Stay informed, engaged and be entertained </small></div></div>
-<div style="display:flex;align-items:center;gap:10px"><div style="text-align:right;color:#fde68a;font-size:12px"></div><button class="hamburger" type="button" aria-label="Open menu" aria-controls="mainMenu" aria-expanded="false" onclick="toggleMainMenu(this)">☰</button></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="text-align:right;color:#fde68a;font-size:12px"></div><button id="installAppBtn" type="button" style="display:none;background:#facc15;color:#111827;border:0;border-radius:9px;padding:9px 11px;font-weight:900" aria-label="Install Mambo.ke app">Install App</button><button id="mamboAuthButton" class="mambo-header-auth mambo-profile-trigger" type="button" onclick="mamboAuthAction()" aria-label="Open your profile" title="Profile"><img id="mamboHeaderAvatar" src="/logo.png" alt=""><span class="mambo-profile-label">Profile</span></button></div>
 </header>
-<div class="live-bar" id="liveBar">Loading date...</div>
+
+<div id="mamboAccountStrip" aria-live="polite">
+  <img class="account-strip-avatar" id="mamboAccountStripAvatar" src="/logo.png" alt="Reader profile photo">
+  <div class="account-strip-copy"><strong>SIGNED IN AS</strong><span id="mamboAccountStripEmail"></span></div>
+  <button type="button" onclick="openMamboProfile()">My profile</button>
+</div>
+
+<div class="mambo-date-menu-row"><button class="top-subscribe-trigger" type="button" onclick="openNewsletterPopup()">✉ Subscribe</button><button class="hamburger" type="button" aria-label="Open menu" aria-controls="mainMenu" aria-expanded="false" onclick="toggleMainMenu(this)">☰</button></div>
 <div class="menu" id="mainMenu">
   <a href="#" onclick="showPage('home',this);return false;" class="active" style="color:#facc15">Home</a>
   <a href="#" onclick="showPage('politics',this);return false;">Politics</a>
@@ -595,24 +893,10 @@ body{background:#f5f6f8}
   <a href="#" onclick="showPage('tech',this);return false;">Tech & World News</a>
   <a href="#" onclick="showPage('health',this);return false;">Health</a>
   <a href="#" onclick="showPage('education',this);return false;" >Education</a>
-  <a href="#" onclick="showPage('trending',this);return false;">Crime and Justice</a>
+  <a href="#" onclick="showPage('crime-justice',this);return false;">Crime and Justice</a>
   <a href="#" onclick="showPage('features',this);return false;" > Features</a>
 </div>
-<section class="subscribe-strip" aria-label="Subscribe to Mambo.ke updates">
-  <div class="subscribe-panel">
-    <div class="subscribe-copy">
-      <span class="eyebrow">THE MAMBO.KE DIGITAL NEWSPAPER</span>
-      <strong>Bringing stories Straight to your screen, at your comfort.</strong>
-      <small>Get breaking news  alerts and the stories shaping Kenya and East Africa and the world.</small>
-    </div>
-    <div class="subscribe-action">
-      <button class="email-subscribe-cta" type="button" onclick="openMemberPanel('subscribe')">📧 Get email alerts</button>
-      <button class="email-login-cta" type="button" onclick="openMemberPanel('login')">Sign in with email</button>
-      <div id="webpushr-subscription-button" data-subscriber-count-text=" already subscribed" data-background-color="#facc15"></div>
-      <span>instant updates & browser alerts</span>
-    </div>
-  </div>
-</section>
+
 <div id="top" class="breaking-wrap" onclick="openBreaking()" title="Tap to read breaking story" role="button" tabindex="0">
   <div class="breaking-label"><span class="dot"></span> BREAKING</div>
   <div class="breaking-track">
@@ -635,50 +919,108 @@ body{background:#f5f6f8}
     <button type="submit">Search</button>
   </form>
   <div class="quick-links">
-  <button type="button" onclick="openContactForm('advertise')">Advertise</button>
-<button type="button" onclick="openContactForm('contact')">Send a tip</button>
-    <button type="button" onclick="showPage('trending',document.querySelector('.menu a[onclick*=trending]'))">Trending</button>
+    <button type="button" onclick="openContactForm('tip')">Send a Tip</button>
+    <button type="button" onclick="openContactForm('contact')">Contact Us</button>
+    <button type="button" onclick="openContactForm('advertise')">Advertise</button>
+    <button type="button" onclick="showPage('trending',null)">Trending</button>
   </div>
 </section>
 <div id="searchResults" class="search-results" aria-live="polite" hidden></div>
 
 <div class="member-overlay" id="memberPanel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="memberTitle">
-  <div class="member-card">
-    <button class="member-close" type="button" onclick="closeMemberPanel()" aria-label="Close">×</button>
-    <div class="member-mark">M</div>
-    <span class="member-kicker">MAMBO.KE MEDIA MEMBERS</span>
-    <h2 id="memberTitle">Never miss a story.</h2>
-    <p class="member-intro">Get new headlines and important updates delivered to your inbox.</p>
-    <div class="member-tabs" role="tablist" aria-label="Email options">
-      <button type="button" id="memberSubscribeTab" class="active" onclick="switchMemberMode('subscribe')">Subscribe</button>
-      <button type="button" id="memberLoginTab" onclick="switchMemberMode('login')">Sign in</button>
-    </div>
-    <form id="memberEmailForm">
-      <label for="memberEmail">Email address</label>
-      <input id="memberEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <div class="member-consent" id="memberConsent"><span>✓</span><p>Send me an email when Mambo.ke digital media publishes a new story. I can unsubscribe at any time.</p></div>
-      <button class="member-submit" id="memberSubmit" type="submit">Subscribe to email alerts <span>→</span></button>
-      <p class="member-status" id="memberStatus" role="status" aria-live="polite"></p>
-    </form>
-    <div class="member-foot">No password needed. We’ll email you a secure link. Your email is never displayed publicly.</div>
+  <div class="member-card member-card-premium">
+    <button class="member-close" type="button" onclick="closeMemberPanel()" aria-label="Close sign in">×</button>
+    <section class="member-visual">
+      <div class="member-brand"><img src="logo.png" alt="Mambo.ke Digital Media logo"><span>MAMBO.KE<br><b>DIGITAL MEDIA</b></span></div>
+      <div class="member-visual-copy">
+        <span class="member-kicker">THE STORY. THE PEOPLE. THE MOMENT.</span>
+        <h2>Your world.<br><em>Stay in the know.</em></h2>
+        <p>Independent stories, fresh perspectives and trending conversations across  Kenya and beyond.</p>
+      </div>
+      <div class="member-visual-foot"><span>NEWS • CULTURE • BUSINESS • SPORT</span><span>MAMBOKE MEDIA. 2026</span></div>
+    </section>
+    <section class="member-form-side">
+      <div class="member-form-heading"><span class="member-mini-kicker">MAMBO.KE MEDIA  FAMILY</span><h2 id="memberTitle">Welcome back</h2><p class="member-intro">Sign in with your email and password, or create a free reader account.</p></div>
+      <div class="member-tabs" role="tablist" aria-label="Email options">
+        <button type="button" id="memberLoginTab" class="active" aria-selected="true" onclick="switchMemberMode('login')">Sign in</button>
+        <button type="button" id="memberSubscribeTab" aria-selected="false" onclick="switchMemberMode('register')">Create account</button>
+      </div>
+      <form id="memberEmailForm">
+        <label for="memberDisplayName">YOUR DISPLAY NAME</label>
+        <div class="member-input-wrap"><span aria-hidden="true">✎</span><input id="memberDisplayName" name="displayName" type="text" autocomplete="nickname" maxlength="60" placeholder="Your name (you can edit this)"></div>
+        <label for="memberEmail" style="display:block;margin-top:14px">EMAIL ADDRESS</label>
+        <div class="member-input-wrap"><span aria-hidden="true">✉</span><input id="memberEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <label for="memberPassword" style="display:block;margin-top:14px">PASSWORD</label>
+        <div class="member-input-wrap password-input-wrap"><span aria-hidden="true">🔒</span><input id="memberPassword" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" placeholder="At least 10 characters" required><button type="button" id="toggleMemberPassword" class="password-visibility"  aria-label="Show password" aria-pressed="false">Show</button></div>
+        <button type="button" id="forgotPasswordLink" class="forgot-password-link" onclick="showPasswordRecovery()">Forgot password?</button>
+        <div class="member-consent" id="memberConsent"><span>✓</span><p>Creating a reader account is separate from subscribing to newsletter email alerts.</p></div>
+        <button class="member-submit" id="memberSubmit" type="submit"><span>Sign in securely</span><b>→</b></button>
+        <p class="member-status" id="memberStatus" role="status" aria-live="polite"></p>
+      </form>
+      <section id="passwordRecoveryPanel" class="password-recovery-panel" hidden aria-label="Recover your password">
+        <h3>Reset your password</h3>
+        <p id="passwordRecoveryIntro">We will send a 6-digit verification code to your email address.</p>
+        <button type="button" id="sendPasswordOtp" class="member-submit" onclick="requestPasswordOtp()"><span>Send email OTP</span><b>→</b></button>
+        <div id="passwordOtpFields" hidden>
+          <label for="passwordOtp">6-DIGIT EMAIL CODE</label><input id="passwordOtp" class="recovery-input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter the 6-digit code">
+          <label for="newMemberPassword">NEW PASSWORD</label><div class="recovery-password-row"><input id="newMemberPassword" class="recovery-input" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="At least 10 characters"><button type="button"  aria-label="Show new password">Show</button></div>
+          <button type="button" id="resetPasswordSubmit" class="member-submit" onclick="submitPasswordReset()"><span>Save new password</span><b>→</b></button>
+        </div>
+        <p id="passwordRecoveryStatus" class="member-status" role="status" aria-live="polite"></p>
+        <button type="button" class="forgot-password-link" onclick="hidePasswordRecovery()">Back to sign in</button>
+      </section>
+      <div class="member-assurance"><span>🔒</span><span>Your password is securely hashed and never stored as plain text.</span></div>
+      <button class="member-browse" type="button" onclick="closeMemberPanel()">Maybe later — continue reading <span>→</span></button>
+    </section>
   </div>
 </div>
+<button class="mambo-floating-auth" id="mamboFloatingAuth" type="button" onclick="mamboAuthAction()" aria-label="Sign in to Mambo.ke"><span class="auth-dot"><img src="logo.png" alt="Mambo.ke logo"></span><span id="mamboFloatingAuthText">Sign in</span></button>
+
+<div class="mambo-profile-overlay" id="mamboProfileOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mamboProfileTitle">
+  <section class="mambo-profile-card">
+    <button class="mambo-profile-close" type="button" onclick="closeMamboProfile()" aria-label="Close profile">×</button>
+    <div class="mambo-profile-head">
+      <img id="mamboProfileAvatar" src="/logo.png" alt="Your profile photo">
+      <div><h2 id="mamboProfileTitle">Your reader profile</h2><p>Manage how your account appears on Mambo.ke Media </p></div>
+    </div>
+    <div class="mambo-profile-name-editor">
+      <label for="mamboProfileDisplayName">DISPLAY NAME</label>
+      <div class="mambo-profile-name-row"><input id="mamboProfileDisplayName" type="text" maxlength="60" autocomplete="nickname" placeholder="Your name"><button type="button" onclick="saveMamboProfileName()">Save name</button></div>
+      <small>Your display name is editable and saved on this device.</small>
+    </div>
+    <div class="mambo-profile-email"><small>ACCOUNT EMAIL</small><strong id="mamboProfileEmail"></strong></div>
+    <div class="mambo-profile-photo">
+      <label for="mamboProfilePhotoInput">PROFILE PHOTO</label>
+      <input id="mamboProfilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp">
+      <p>Choose a clear photo from your phone or computer (maximum 2 MB). If your sign-in service provides a Google profile photo, Mambo.ke will use it automatically.</p>
+      <p id="mamboProfilePhotoStatus" role="status" aria-live="polite"></p>
+    </div>
+    <section class="mambo-user-settings" aria-label="Reader settings"><h3>Site settings</h3><label for="mamboThemeChoice">Appearance</label><select id="mamboThemeChoice"><option value="light">Light theme</option><option value="dark">Dark theme</option><option value="system">Use device setting</option></select><label for="mamboTextSize">Reading text size</label><select id="mamboTextSize"><option value="16">Small</option><option value="18">Standard</option><option value="20">Large</option><option value="22">Extra large</option></select><label class="mambo-setting-check"><input type="checkbox" id="mamboReduceMotion"> Reduce animations</label><p>These preferences are saved on this device and can be changed anytime.</p></section>
+    <div class="mambo-profile-actions">
+      <button id="mamboProfileSignOut" type="button" onclick="mamboSignOut()">Sign out</button>
+      <button id="mamboProfileDone" type="button" onclick="closeMamboProfile()">Done</button>
+    </div>
+  </section>
+</div>
+
 <div class="mambo-toast" id="mamboToast" role="status" aria-live="polite"></div>
 <div class="reading-progress" id="readingProgress"></div>
 <button class="back-top" id="backTop" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<nav class="reader-bottom-nav" aria-label="Quick navigation"><button type="button" onclick="showPage('home',document.querySelector('.menu a[onclick*=home]'))">⌂<span>Home</span></button><button type="button" onclick="showPage('trending',null)">↗<span>Trending</span></button><button type="button" onclick="document.getElementById('siteSearchInput')?.focus();document.getElementById('siteSearchForm')?.scrollIntoView({behavior:'smooth',block:'center'})">⌕<span>Search</span></button><button type="button" onclick="openMamboProfile()">◎<span>Profile</span></button></nav>
 <main id="main-content">
 <section id="page-home" class="page active" aria-label="Home">
 <div class="main">
-<div class="left card" onclick="openStory('story-chameleone-final-concert')" tabindex="0" role="button">
-  <img src="concert.png"  alt="Kibabii University students on campus">
+<div class="left card" onclick="openStory('agape-gospel-band-tragedy')" tabindex="0" role="button">
+  <img src="agape.png"  alt="East africa gospel music band">
   <div class="card-content">
     <small style="color:#dc2626;font-weight:bold;">ENERTAINMENT .  EAST AFRICA</small>
-    <h2>The Concert He Never Got to Perform: How Jose Chameleone's Final Show Became a Celebration of an Entire Musical Generation</h2>
-    <p style="color:#475569;font-size:13px;"> The Ugandan music legend Jose Chameleone's final concert became a reminder of something even greater: the influence an artist leaves behind when the microphone finally falls silent.</b></p><p>Joseph Mayanja, popularly known as Jose Chameleone, had been preparing for his highly anticipated <i>Unlimited Reloaded – The Final Chapter</i> concert, scheduled for December 4, 2026 →</p>
-    <small style="color:gray;">By Joshua Maundu • DEC 5, 2026</small>
+    <h2>How A Gospel Mission To Arusha Turned Into A Double Tragedy For East Africa Music Community after Chameleon Demise</h2>
+    <p style="color:#475569;font-size:13px;">On Saturday night, December 5, 2026, the group set out from Dar es Salaam, heading towards Arusha for a ministry engagement. Inside their Toyota Alphard were nine members, including the band's founder, John Peter Kazire, popularly known as JP.</p><p>None of them would have imagined that the journey would →</p>
+    <small style="color:gray;">By Joshua Maundu • DEC 9, 2026</small>
   </div>
 </div>
 <div class="right">
+  <div class="developing-stories-heading"><span class="developing-pulse"></span> DEVELOPING STORIES</div>
   <div class="card" style="padding:15px;margin-bottom:12px;" onclick="openStory('story-main')" tabindex="0" role="button">
     <small style="color:#dc2626;font-weight:bold;">MIGORI • POLITICS</small>
     <p style="font-weight:bold;">Kalonzo Revives Raila's Canaan Dream In Migori - Journey Still On!</p>
@@ -691,25 +1033,235 @@ body{background:#f5f6f8}
 <div class="card" style="padding:15px;margin-bottom:12px;" onclick="openStory('story-benny-mccarthy')" tabindex="0" role="button"><small style="color:#dc2626;font-weight:bold;">SPORTS • GOVERNANCE</small><p style="font-weight:bold;">Benni McCarthy Sacking Exposes Deeper Crisis at FKF as Kenya's Football Leadership Faces Turbulent Times</p><small style="color:gray;">Click to read • Today</small></div>
 </div>
 </div>
+<style>
+  #dyk-card { overflow:hidden; border-radius:18px; width:100%; box-sizing:border-box; }
+  #dyk-text-wrap { transition: opacity 0.4s ease, transform 0.4s ease; min-height: 110px; }
+  .dyk-out { opacity:0; transform: translateY(10px); }
+  .dyk-in { opacity:1; transform: translateY(0); }
+  .dyk-btn { border:none; padding:13px 20px; border-radius:999px; cursor:pointer; font-weight:800; font-size:15px; line-height:1; }
+  .dyk-btn:active { transform: scale(0.97); }
+  @keyframes dykPulse { 0%{transform:scale(1)} 50%{transform:scale(1.04)} 100%{transform:scale(1)} }
+  .dyk-pulse { animation: dykPulse 2.2s infinite; }
+  .dyk-flex { display:flex; gap:16px; }
+  .dyk-left { min-width:96px; text-align:center; border-radius:16px; padding:16px 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+  /* PHONE: full width, stack, bigger touch targets */
+  @media (max-width: 600px) {
+    .dyk-flex { flex-direction: column; gap:12px; }
+    .dyk-left { flex-direction: row; justify-content:flex-start; gap:12px; padding:12px 16px; min-width:0; }
+    #dyk-text-wrap { min-height: 0; }
+    .dyk-btn { flex: 1 1 42%; padding:14px 10px; font-size:14px; }
+  }
+</style>
+
+<div id="dyk-card" class="card" style="background:#FACC15;border:2px solid #0A1A3A;">
+  <div class="card-content" style="padding:18px;">
+    <div class="dyk-flex">
+
+      <!-- LEFT: SMALL HISTORY SIDE -->
+      <div class="dyk-left" style="background:#0A1A3A;color:#FACC15;">
+        <div id="dyk-icon" style="font-size:36px;line-height:1;">📚</div>
+        <div>
+          <div id="dyk-cat" style="font-size:12px;font-weight:800;letter-spacing:1px;">HISTORY</div>
+          <div id="dyk-count" style="font-size:13px;opacity:0.9;margin-top:4px;">1 / 12</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MAIN -->
+      <div style="flex:1;min-width:0;">
+        <small style="color:#0A1A3A;font-weight:900;font-size:16px;letter-spacing:0.5px;">DID YOU KNOW? </small>
+        <div id="dyk-text-wrap" class="dyk-in">
+          <p id="dyk-title" style="font-weight:800;font-size:21px;margin:9px 0 7px 0;color:#0A1A3A;line-height:1.3;">Kenya's Independence Day</p>
+          <p id="dyk-desc" style="margin:0;font-size:16px;line-height:1.65;color:#0A1A3A;">Kenya got independence on 12 December 1963. That is why we celebrate Jamhuri Day every Dec 12. Jomo Kenyatta became the first Prime Minister, and a year later, the first President of the Republic.</p>
+        </div>
+
+        <!-- BUTTONS: BIGGER, EASY TO TAP -->
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button onclick="dykPrev()" class="dyk-btn" style="background:#fff;color:#0A1A3A;border:1.5px solid #0A1A3A;">← Prev</button>
+          <button onclick="dykNext()" class="dyk-btn dyk-pulse" style="background:#0A1A3A;color:#FACC15;flex:1;min-width:150px;">Next Fact →</button>
+          <button onclick="dykShare()" class="dyk-btn" style="background:#0A1A3A;color:#FACC15;">↗ Share</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+var dykData = [
+  {
+    "cat": "WORLD HISTORY",
+    "icon": "💃",
+    "title": "A City Once Faced a Dancing Outbreak",
+    "desc": "In Strasbourg in 1518, a strange episode of compulsive dancing spread through the city. Contemporary records and later historians document the outbreak, although its cause remains debated.",
+    "source": "The Lancet – A forgotten plague",
+    "url": "https://doi.org/10.1016/S0140-6736(09)60386-X"
+  },
+  {
+    "cat": "BIZARRE HISTORY",
+    "icon": "🪶",
+    "title": "Australia's Army Was Sent Against Emus",
+    "desc": "In 1932, Australian soldiers were deployed during a campaign to reduce crop damage caused by emus in Western Australia. The operation became popularly known as the 'Emu War'.",
+    "source": "National Archives of Australia",
+    "url": "https://www.naa.gov.au/"
+  },
+  {
+    "cat": "BIZARRE HISTORY",
+    "icon": "🍯",
+    "title": "A Wave of Molasses Hit Boston",
+    "desc": "In January 1919, a huge storage tank burst in Boston, sending a fast-moving wave of molasses through the North End. The disaster became known as the Great Molasses Flood.",
+    "source": "City of Boston Archives",
+    "url": "https://www.boston.gov/departments/archives"
+  },
+  {
+    "cat": "WORLD HISTORY",
+    "icon": "⚔️",
+    "title": "The Anglo-Zanzibar War Was Extremely Short",
+    "desc": "The 1896 conflict between Britain and Zanzibar is widely recorded as the shortest war in history. It ended in under an hour, making it an extraordinary footnote in world history.",
+    "source": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/event/Anglo-Zanzibar-War"
+  },
+  {
+    "cat": "BIZARRE HISTORY",
+    "icon": "🐖",
+    "title": "The Pig War Nearly Became a Real War",
+    "desc": "In 1859, a dispute between the United States and Britain over the San Juan Islands escalated after an American farmer shot a pig belonging to a British company. Troops arrived, but the crisis was settled without a battle.",
+    "source": "U.S. National Park Service",
+    "url": "https://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm"
+  },
+  {
+    "cat": "WORLD HISTORY",
+    "icon": "🏛️",
+    "title": "Oxford University Is Older Than the Aztec Empire",
+    "desc": "Teaching at Oxford existed by 1096. The Aztec Empire emerged in the 15th century, meaning Oxford was already centuries old before the empire was established.",
+    "source": "University of Oxford",
+    "url": "https://www.ox.ac.uk/about/organisation/history"
+  },
+  {
+    "cat": "SCIENCE",
+    "icon": "🦈",
+    "title": "Sharks Are Older Than Trees",
+    "desc": "The earliest shark-like fishes appeared hundreds of millions of years ago, while the first true trees evolved later. Sharks have been part of Earth's oceans for an astonishingly long time.",
+    "source": "Smithsonian Ocean",
+    "url": "https://ocean.si.edu/ocean-life/sharks-rays/sharks"
+  },
+  {
+    "cat": "SPACE",
+    "icon": "🪐",
+    "title": "A Day on Venus Lasts Longer Than Its Year",
+    "desc": "Venus rotates so slowly that one rotation takes about 243 Earth days, while one orbit around the Sun takes about 225 Earth days. Its day is therefore longer than its year.",
+    "source": "NASA Solar System Exploration",
+    "url": "https://science.nasa.gov/venus/"
+  },
+  {
+    "cat": "WORLD HISTORY",
+    "icon": "🗼",
+    "title": "The Eiffel Tower Changes Height With the Weather",
+    "desc": "The iron structure expands in heat and contracts in cold. During hot weather, thermal expansion can make the Eiffel Tower several centimetres taller.",
+    "source": "The Eiffel Tower – Official Website",
+    "url": "https://www.toureiffel.paris/en/the-monument"
+  },
+  {
+    "cat": "BIZARRE HISTORY",
+    "icon": "📰",
+    "title": "A Newspaper Once Fooled Readers With Moon Creatures",
+    "desc": "In 1835, the New York Sun published a series of fabricated reports claiming that an astronomer had observed strange life on the Moon. The episode became known as the Great Moon Hoax.",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/"
+  },
+  {
+    "cat": "WORLD TODAY",
+    "icon": "🌐",
+    "title": "The Internet Travels Under the Sea",
+    "desc": "Most international data traffic moves through fibre-optic cables laid across the ocean floor, not through satellites. These cables form the hidden physical backbone of global connectivity.",
+    "source": "TeleGeography – Submarine Cable Map",
+    "url": "https://www.submarinenetworks.com/en/"
+  },
+  {
+    "cat": "WORLD TODAY",
+    "icon": "🧊",
+    "title": "The World's Largest Desert Is Not Hot",
+    "desc": "Antarctica is classified as a desert because it receives very little precipitation. Deserts are defined by dryness, not by high temperatures or sand dunes.",
+    "source": "National Snow and Ice Data Center",
+    "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets"
+  },
+  {
+    "cat": "WORLD HISTORY",
+    "icon": "🏺",
+    "title": "Cleopatra Lived Closer to the Moon Landing Than the Pyramids",
+    "desc": "Cleopatra VII lived in the first century BCE, while the Great Pyramid of Giza was built around 2600 BCE. The gap between Cleopatra and the Moon landing is smaller than the gap between her and the pyramid's construction.",
+    "source": "Encyclopaedia Britannica – Cleopatra",
+    "url": "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt"
+  },
+  {
+    "cat": "BIZARRE HISTORY",
+    "icon": "🏃",
+    "title": "The 1904 Olympic Marathon Was Utter Chaos",
+    "desc": "The marathon at the 1904 St. Louis Olympics became infamous for unusual conditions and a chaotic race. One competitor was driven part of the way, while the eventual winner received medical assistance before the finish.",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/"
+  },
+  {
+    "cat": "WORLD HISTORY",
+    "icon": "🚂",
+    "title": "The Great Stink Helped Transform London",
+    "desc": "In the summer of 1858, the smell from the polluted River Thames became so unbearable that it pushed British lawmakers to support a major modern sewer system for London.",
+    "source": "London Museum",
+    "url": "https://www.londonmuseum.org.uk/"
+  },
+  {
+    "cat": "WORLD TODAY",
+    "icon": "🌍",
+    "title": "A Country Can Be Carbon-Negative",
+    "desc": "Bhutan has long reported absorbing more carbon dioxide through its forests than it emits. Its constitution and forest policies have helped make environmental protection central to national planning.",
+    "source": "UN Development Programme – Bhutan",
+    "url": "https://www.undp.org/bhutan"
+  }
+];
+var dykIndex = 0;
+var dykLikes = 128;
+function dykShow(i) {
+  var wrap = document.getElementById('dyk-text-wrap');
+  wrap.classList.remove('dyk-in'); wrap.classList.add('dyk-out');
+  setTimeout(function(){
+    var d = dykData[i];
+    document.getElementById('dyk-icon').innerText = d.icon;
+    document.getElementById('dyk-cat').innerText = d.cat;
+    document.getElementById('dyk-title').innerText = d.title;
+    document.getElementById('dyk-desc').innerText = d.desc;
+    document.getElementById('dyk-count').innerText = (i+1) + " / " + dykData.length;
+    wrap.classList.remove('dyk-out'); wrap.classList.add('dyk-in');
+  }, 280);
+}
+function dykNext(){ dykIndex = (dykIndex+1) % dykData.length; dykShow(dykIndex); }
+function dykPrev(){ dykIndex = (dykIndex-1 + dykData.length) % dykData.length; dykShow(dykIndex); }
+function dykShuffle(){ dykIndex = Math.floor(Math.random()*dykData.length); dykShow(dykIndex); }
+function dykLike(){ dykLikes++; document.getElementById('dyk-likes').innerText = dykLikes; }
+function dykShare(){
+  var d = dykData[dykIndex];
+  var text = "Did you know? " + d.title + " - " + d.desc;
+  if(navigator.share){ navigator.share({text:text}); } else { navigator.clipboard.writeText(text); alert("Copied! Paste it on WhatsApp."); }
+}
+</script>
 <div class="section">
   <h3 onclick="showPage('entertainment',this);return false;" style="border-left:4px solid #facc15;padding-left:10px;cursor:pointer;" tabindex="0" role="button">ENTERTAINMENT →</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
+    <div class="card" onclick="openStory('zuchu-bolo-bespoke')" tabindex="0" role="button"><img src="zuchu.png" alt="Zuchu and Bolo Bespoke"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">ENTERTAINMENT • KENYA / TANZANIA</small><p style="font-weight:bold;">Zuchu Confronts Kenyan Designer Bolo Bespoke Over Use of Her Photo in Gender Reveal Comparison</p></div></div>
     <div class="card" onclick="openStory('story-morgan-bahati-zoza')" tabindex="0" role="button"><img src="morgan.png" alt="Morgan Bahati Zoza"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">ENTERTAINMENT • KENYA</small><p style="font-weight:bold;">One Song, Millions on the Price Tag: Morgan Bahati's 'Zoza' Success and Shocking Rate Card</p></div></div>
-    <div class="card" onclick="openStory('baba-talisha-eye')" tabindex="0" role="button"><img src="talisha.png" alt="Baba Talisha appeals for support"><div class="card-content"><small style="color:#db2777;font-weight:bold;">ENTERTAINMENT • HUMAN INTEREST</small><p style="font-weight:bold;">“My Worst Fear Has Happened”: Baba Talisha Appeals to Fans for Support as He Seeks Eye Treatment in India</p></div></div>
-    <div class="card" onclick="openStory('story-chameleone-dies')" tabindex="0" role="button"><img src="chameleone.png" alt="Jose Chameleone"><div class="card-content"><small style="color:#9333ea;font-weight:bold;">ENTERTAINMENT</small><p style="font-weight:bold;">East Africa Mourns as Ugandan Music Legend Jose Chameleone Dies at 47</p></div></div>
+        <div class="card" onclick="openStory('story-chameleone-dies')" tabindex="0" role="button"><img src="chameleone.png" alt="Jose Chameleone"><div class="card-content"><small style="color:#9333ea;font-weight:bold;">ENTERTAINMENT</small><p style="font-weight:bold;">East Africa Mourns as Ugandan Music Legend Jose Chameleone Dies at 47</p></div></div>
   </div>
 </div>
 <div class="section">
 <h3 onclick="showPage('health',this);return false;" style="border-left:4px solid #22c55e;padding-left:10px;cursor:pointer;" tabindex="0" role="button">HEALTH • Stay Safe →</h3>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
 <div class="card" onclick="openStory('story-ebola-quarantine-court')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=400" alt="Ebola Quarantine Centre Court Ruling"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH • URGENT</small><p style="font-weight:bold;">Ebola Quarantine Centre Row: Court Blocks US-Backed Facility as Kenya Faces Public Health Questions</p></div></div>
-<div class="card" onclick="openStory('story-chunna')" tabindex="0" role="button"><img src="Ashanti.png" alt="Mombasa birthday tragedy"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH • MOMBASA BIRTHDAY TRAGEDY</small><p style="font-weight:bold;">32-Year Old Lady In Mombasa Bedridden For Nine Months After Collapsing During A Birthday Party; Family Demands Justice</p></div></div>
+<div class="card" onclick="openStory('kenya-us-health-deal')" tabindex="0" role="button"><img src="health-deal.png" alt="Kenya-US Health Deal"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH • NAIROBI</small><p style="font-weight:bold;">Kenya-US Health Deal In Shock Ruling: Court Nullifies KSh208 Billion Agreement Over Constitutional And Data Privacy Concerns</p></div></div>
 <div class="card" onclick="openStory('story-hiv-bungoma')" tabindex="0" role="button"><img src="hiv.png" alt="HIV Awareness"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH</small><p style="font-weight:bold;">Kenya's HIV Infections Decline, But Is Bungoma's Young Generation Safe? Kibabii University at the Centre of the Conversation</p></div></div>
 </div></div>
 <div class="section">
   <h3 onclick="showPage('politics',this);return false;" style="border-left:4px solid #dc2626;padding-left:10px;cursor:pointer;" tabindex="0" role="button">POLITICS • Kenya →</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-<div class="card" onclick="openStory('story-gachagua-eastleigh')" tabindex="0" role="button"><img src="gachagua.png" alt="Gachagua Eastleigh"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Win for broadbased Goverment as Gachaguas Faces Backlash as He gets heckled in Eastleigh</p></div></div>
+<div class="card" onclick="openStory('sifuna-return-jkia')" tabindex="0" role="button"><img src="sifuna.png" alt="Edwin Sifuna"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Sifuna's Return Sparks Political Excitement as Linda Mwananchi Movement Sends Supporters Away from JKIA</p></div></div>
+   <div class="card" onclick="openStory('opposition-crossroads-2027')" tabindex="0" role="button"><img src="opposition.png" alt="Kenya Opposition 2027"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • KENYA</small><p style="font-weight:bold;">Kenya's Opposition at a Crossroads: Who Will Sacrifice Their Ambitions to Challenge Ruto in 2027?</p></div></div>
 <div class="card" onclick="openStory('gachagua-christmas-tariffs')" tabindex="0" role="button"><img src="uongo.png" alt="Gachagua Christmas Tariffs"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • MACHAKOS</small><p style="font-weight:bold;">Gachagua Introduces ‘Mt. Kenya Rate Card’ for Ruto’s Mt Kenya Visit, Says Listening to President's lies Now Costs KSh5,000</p></div></div>
 <div class="card" onclick="openStory('miru-systems')" tabindex="0" role="button"><img src="miru.png" alt="Miru Systems IEBC"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Kenya's 2027 Election Begins With a Battle Over Technology: Why Gachagua Wants IEBC to Drop Miru Systems</p></div></div>
 </div></div>
@@ -718,15 +1270,14 @@ body{background:#f5f6f8}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
  <div class="card" onclick="openStory('story-helb-crisis')" tabindex="0" role="button"><img src="Helb.png" alt="University students HELB"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">EDUCATION • KENYA</small><p style="font-weight:bold;">University funding runs to a deficit, The new funding model hits the brick</p><small style="color:gray;">University funding 2026/2027 academic year • Sh86.7 billion funding deficit</small></div></div>
 <div class="card" onclick="openStory('ruto-internship')" tabindex="0" role="button"><img src="RutoKMTC.png" alt="President Ruto at KMTC graduation"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">EDUCATION • NAIROBI</small><p style="font-weight:bold;">Ruto Announces 100,000 Government Internship Slots as New Funding Plan Targets University, KMTC and TVET Students</p></div></div>
-<div class="card" onclick="openStory('kibabii-exams')" tabindex="0" role="button"><img src="https://kibu.ac.ke/wp-content/uploads/2020/10/entrance.jpg" alt="Kibabii University"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">EDUCATION • KIBABII UNIVERSITY</small><p style="font-weight:bold;">Kibabii University Faces Pressure as December Examinations Loom After Lengthy Lecturers' Strike</p><small style="color:gray;">Exams Dec 2-17 • Strike Oct 2-30 • Classes resumed Nov 3</small></div></div>
+<div class="card" onclick="openStory('education-six-laws')" tabindex="0" role="button"><img src="education.png" alt="Ruto signs education laws"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Beyond CBC: The Six Education Laws Ruto Has Signed and What They Mean for Kenya's Future</p></div></div>
 </div></div>
 <div class="section">
   <h3 onclick="showPage('tech',this);return false;" style="border-left:4px solid #f59e0b;padding-left:10px;cursor:pointer;" tabindex="0" role="button">TECH • Kenya →</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-<div class="card" onclick="openStory('story-adselect')" tabindex="0" role="button"><img src="Ad.png" alt="AdSelect withdrawal"><div class="card-content"><small style="color:#f59e0b;font-weight:bold;">TECH • SCAM ALERT</small><p style="font-weight:bold;">AdSelect Withdrawal Saga: Kenyans Who Hoped to Cash Out Left Frustrated as Promised Payday Sparks Questions</p></div></div>
+<div class="card" onclick="openStory('chatgpt-safety-rules')" tabindex="0" role="button"><img src="chatgpt.png" alt="ChatGPT Safety"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">WORLD • TECH</small><p style="font-weight:bold;">ChatGPT's New Safety Rules: OpenAI Introduces Warnings, Ends Conversations and Can Suspend Accounts</p></div></div>
 <div class="card" onclick="openStory('bitcoin-quantum-crash')" tabindex="0" role="button"><img src="bitcoin.png" alt="Bitcoin price crash"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • CRYPTO</small><p style="font-weight:bold;">Bitcoin Loses Trillions in Value as AI and Quantum Computing Fears Shake Global Cryptocurrency Market</p></div></div>
-<div class="card" onclick="openStory('story-tech')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400" alt="AI in classroom"><div class="card-content"><small style="color:#f59e0b;font-weight:bold;">AI / EDUCATION</small><p style="font-weight:bold;">Ruto: Teach AI Or Your Students Will Be Jobless</p></div></div>
-<div class="card" onclick="openStory('tech-ai')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400" alt="AI money"><div class="card-content"><small style="color:#f59e0b;font-weight:bold;">AI MONEY</small><p style="font-weight:bold;">Can Kenyan Youth Earn From AI? Skills, Clients And Realistic Expectations</p></div></div>
+<div class="card" onclick="openStory('nvidia-1-dollar-salary')" tabindex="0" role="button"><img src="nvidia.png" alt="Nvidia Jensen Huang"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">WORLD • TECH</small><p style="font-weight:bold;">Can a $1 Salary Save Nvidia? Inside the Scandal Testing the World's Most Powerful AI Company</p></div></div>
 </div></div>
 <div class="section">
   <h3 onclick="showPage('tech',this);return false;" style="border-left:4px solid #f59e0b;padding-left:10px;cursor:pointer;" tabindex="0" role="button">WORLD NEWS →</h3>
@@ -738,7 +1289,7 @@ body{background:#f5f6f8}
 <div class="section">
   <h3 onclick="showPage('business',this);return false;" style="border-left:4px solid #22c55e;padding-left:10px;cursor:pointer;" tabindex="0" role="button">BUSINESS • Kenya →</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-    <div class="card" onclick="openStory('story-inflation')" tabindex="0" role="button"><img src="inflation.png" alt="Inflation in Kenya"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • ECONOMY</small><p style="font-weight:bold;">Inflation Hits 7.3% - Unga, Milk, Fuel All Up, Kenyans Feel Pain</p></div></div>
+    <div class="card" onclick="openStory('kenya-tea-wealth')" tabindex="0" role="button"><img src="tea.png" alt="Kenya Tea Farmers"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • AGRICULTURE</small><p style="font-weight:bold;">Kenya's Tea Wealth, Farmers' Struggle: Who Really Controls the Industry Worth Billions?</p></div></div>
     <div class="card" onclick="openStory('story-dangote-ipo')" tabindex="0" role="button"><img src="dangote.png" alt="Dangote Refinery IPO"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • ECONOMY</small><p style="font-weight:bold;">Dangote Refinery Makes Historic $2 Billion Stock Market Debut as Shares Surge 30%</p></div></div>
   <div class="card" onclick="openStory('story-state-house-spending')" tabindex="0" role="button"><img src="statehouse.png" alt="State House Kenya"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • BUDGET</small><p style="font-weight:bold;">Kibaki, Uhuru and Ruto: How Much Does Kenya Spend on State House?</p></div></div>
   </div>
@@ -753,12 +1304,16 @@ body{background:#f5f6f8}
 </section>
 </section>
 <section id="page-trending" class="page" aria-label="Trending News">
-  <div class="section"><h3 style="border-left:4px solid #dc2626;padding-left:10px;">Crime & Justice</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-<div class="card" onclick="openStory('sharp-boys')" tabindex="0" role="button"><img src="sharp-boys.png" alt="Sharp Boys cybercrime"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">CRIME • NAIROBI</small><p style="font-weight:bold;">From Academic Dreams to Digital Fraud: How Kenya's 'Sharp Boys' Turn US Student Funding into a Cybercrime Business</p></div></div>
-    <div class="card" onclick="openStory('story-chunna')" tabindex="0" role="button"><img src="Ashanti.png" alt="Chunna Mombasa"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">MOMBASA</small><p style="font-weight:bold;">Mombasa Birthday Tragedy: Chunna, 32, Bedridden For Nine Months As Family Demands Justice</p></div></div>
-<div class="card" onclick="openStory('story-kiamumbi-hammer-robbery')" tabindex="0" role="button"><img src="kiamumbi.png" alt="Kiamumbi robbery"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">CRIME • KIAMBU</small><p style="font-weight:bold;">Hammer-Wielding Robbers Strike Twice In Kiamumbi As Police Arrest One Suspect</p></div></div>
-<div class="card" onclick="openStory('story-olpejeta-ceo-arrested')" tabindex="0" role="button"><img src="olpejeta.png" alt="Ol Pejeta Conservancy"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">CRIME • LAIKIPIA</small><p style="font-weight:bold;">Ol Pejeta Conservancy CEO Arrested As DCI Recovers Seven Firearms, Elephant Tusks And Lion Skin</p></div></div>
+  <div class="section"><h3 style="border-left:4px solid #dc2626;padding-left:10px;">Trending News</h3><p class="trending-intro">The latest stories readers are talking about.</p><div id="trendingStoriesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
+
 </div></div>
+</section>
+<section id="page-crime-justice" class="page" aria-label="Crime and Justice">
+  <div class="section"><h3 style="border-left:4px solid #dc2626;padding-left:10px;">Crime and Justice</h3><p class="trending-intro">Investigations, public safety, court cases and justice stories.</p><div id="crimeJusticeStoriesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
+    <div class="card" onclick="openStory('sharp-boys')" tabindex="0" role="button"><img src="sharp-boys.png" alt="Sharp Boys cybercrime"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">CRIME • NAIROBI</small><p style="font-weight:bold;">From Academic Dreams to Digital Fraud: How Kenya's 'Sharp Boys' Turn US Student Funding into a Cybercrime Business</p></div></div>
+    <div class="card" onclick="openStory('story-kiamumbi-hammer-robbery')" tabindex="0" role="button"><img src="kiamumbi.png" alt="Kiamumbi robbery"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">CRIME • KIAMBU</small><p style="font-weight:bold;">Hammer-Wielding Robbers Strike Twice In Kiamumbi As Police Arrest One Suspect</p></div></div>
+    <div class="card" onclick="openStory('story-olpejeta-ceo-arrested')" tabindex="0" role="button"><img src="olpejeta.png" alt="Ol Pejeta Conservancy"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">CRIME • LAIKIPIA</small><p style="font-weight:bold;">Ol Pejeta Conservancy CEO Arrested As DCI Recovers Seven Firearms, Elephant Tusks And Lion Skin</p></div></div>
+  </div></div>
 </section>
 <section id="page-politics" class="page" aria-label="Politics">
 <div class="section"><h3 style="border-left:4px solid #dc2626;padding-left:10px;">Politics</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
@@ -771,6 +1326,8 @@ body{background:#f5f6f8}
 <div class="card" onclick="openStory('sifuna-babu-fallout')" tabindex="0" role="button"><img src="sifuna.png" alt="Sifuna and Babu political fallout"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • KENYA • 2027 ELECTIONS</small><p style="font-weight:bold;">Sifuna-Babu Political Fallout Deepens as Kibwana Urges Unity Amid Leadership Dispute</p></div></div>
 <div class="card" onclick="openStory('story-gachagua-eastleigh')" tabindex="0" role="button"><img src="gachagua.png" alt="Gachagua Eastleigh"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Gachagua's Nairobi Political Offensive Faces Backlash as Eastleigh Traders Raise Alarm Over Post-Rally Chaos</p></div></div>
 <div class="card" onclick="openStory('miru-systems')" tabindex="0" role="button"><img src="miru.png" alt="Miru Systems IEBC"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Kenya's 2027 Election Begins With a Battle Over Technology: Why Gachagua Wants IEBC to Drop Miru Systems</p></div></div>
+<div class="card" onclick="openStory('sifuna-return-jkia')" tabindex="0" role="button"><img src="sifuna.png" alt="Edwin Sifuna"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Sifuna's Return Sparks Political Excitement as Linda Mwananchi Movement Sends Supporters Away from JKIA</p></div></div>
+<div class="card" onclick="openStory('opposition-crossroads-2027')" tabindex="0" role="button"><img src="opposition.png" alt="Kenya Opposition 2027"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • KENYA</small><p style="font-weight:bold;">Kenya's Opposition at a Crossroads: Who Will Sacrifice Their Ambitions to Challenge Ruto in 2027?</p></div></div>
 </div></div>
 </section>
 <section id="page-sports" class="page" aria-label="Sports">
@@ -789,6 +1346,7 @@ body{background:#f5f6f8}
 <div class="card" onclick="openStory('biz-mango')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400" alt="Mangoes"><div class="card-content"><small style="color:#ca8a04;font-weight:bold;">FARMING</small><p style="font-weight:bold;">Makueni Mango Farmers Earn More - But Middlemen Eat Profit</p></div></div>
 <div class="card" onclick="openStory('story-dangote-ipo')" tabindex="0" role="button"><img src="dangote.png" alt="Dangote Refinery IPO"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • ECONOMY</small><p style="font-weight:bold;">Dangote Refinery Makes Historic $2 Billion Stock Market Debut as Shares Surge 30%</p></div></div>
 <div class="card" onclick="openStory('story-state-house-spending')" tabindex="0" role="button"><img src="statehouse.png" alt="State House Kenya"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • BUDGET</small><p style="font-weight:bold;">Kibaki, Uhuru and Ruto: How Much Does Kenya Spend on State House?</p></div></div>
+<div class="card" onclick="openStory('kenya-tea-wealth')" tabindex="0" role="button"><img src="tea.png" alt="Kenya Tea Farmers"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • AGRICULTURE</small><p style="font-weight:bold;">Kenya's Tea Wealth, Farmers' Struggle: Who Really Controls the Industry Worth Billions?</p></div></div>
 </div></div>
 </section>
 <section id="page-entertainment" class="page" aria-label="Entertainment">
@@ -801,14 +1359,18 @@ body{background:#f5f6f8}
 <div class="card" onclick="openStory('story-morgan-bahati-zoza')" tabindex="0" role="button"><img src="morgan.png" alt="Morgan Bahati Zoza"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">ENTERTAINMENT • KENYA</small><p style="font-weight:bold;">One Song, Millions on the Price Tag: Morgan Bahati's 'Zoza' Success and Shocking Rate Card</p></div></div>
 <div class="card" onclick="openStory('story-chameleone-dies')" tabindex="0" role="button"><img src="chameleone.png" alt="Jose Chameleone"><div class="card-content"><small style="color:#9333ea;font-weight:bold;">ENTERTAINMENT</small><p style="font-weight:bold;">East Africa Mourns as Ugandan Music Legend Jose Chameleone Dies at 47</p></div></div>
 <div class="card" onclick="openStory('story-chameleone-final-concert')" tabindex="0" role="button"><img src="concert.png" alt="Jose Chameleone final concert tribute"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">ENTERTAINMENT • KAMPALA</small><p style="font-weight:bold;">The Concert He Never Got to Perform: How Jose Chameleone's Final Show Became a Celebration of an Entire Musical Generation</p></div></div>
+<div class="card" onclick="openStory('agape-gospel-band-tragedy')" tabindex="0" role="button"><img src="agape.png" alt="Agape Gospel Band"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">ENTERTAINMENT • TANZANIA</small><p style="font-weight:bold;"> How A Gospel Mission To Arusha Turned Into A Double Tragedy For East Africa Music Community after Chameleon Demise</p></div></div>
+<div class="card" onclick="openStory('zuchu-bolo-bespoke')" tabindex="0" role="button"><img src="zuchu.png" alt="Zuchu and Bolo Bespoke"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">ENTERTAINMENT • KENYA / TANZANIA</small><p style="font-weight:bold;">Zuchu Confronts Kenyan Designer Bolo Bespoke Over Use of Her Photo in Gender Reveal Comparison</p></div></div>
 </div></div>
 </section>
 <section id="page-tech" class="page" aria-label="Tech and World News">
 <div class="section">
 <h3 style="border-left:4px solid #0ea5e9;padding-left:10px;">TECHNOLOGY</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-<div class="card" onclick="openStory('story-tech')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400" alt="AI"><div class="card-content"><small style="color:#0ea5e9;font-weight:bold;">AI / EDUCATION</small><p style="font-weight:bold;">Ruto: Teach AI Or Your Students Will Be Jobless</p></div></div>
-<div class="card" onclick="openStory('tech-ai')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400" alt="Laptop"><div class="card-content"><small style="color:#0ea5e9;font-weight:bold;">AI MONEY</small><p style="font-weight:bold;">Kenyan Youth Using AI To Make KSh 50k Per Month</p></div></div>
+<div class="card" onclick="openStory('nvidia-1-dollar-salary')" tabindex="0" role="button"><img src="nvidia.png" alt="Nvidia Jensen Huang"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">WORLD • TECH</small><p style="font-weight:bold;">Can a $1 Salary Save Nvidia? Inside the Scandal Testing the World's Most Powerful AI Company</p></div></div>
+  <div class="card" onclick="openStory('story-tech')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400" alt="AI"><div class="card-content"><small style="color:#0ea5e9;font-weight:bold;">AI / EDUCATION</small><p style="font-weight:bold;">Ruto: Teach AI Or Your Students Will Be Jobless</p></div></div>
+<div class="card" onclick="openStory('chatgpt-safety-rules')" tabindex="0" role="button"><img src="chatgpt.png" alt="ChatGPT Safety"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">WORLD • TECH</small><p style="font-weight:bold;">ChatGPT's New Safety Rules: OpenAI Introduces Warnings, Ends Conversations and Can Suspend Accounts</p></div></div>
+  <div class="card" onclick="openStory('tech-ai')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400" alt="Laptop"><div class="card-content"><small style="color:#0ea5e9;font-weight:bold;">AI MONEY</small><p style="font-weight:bold;">Kenyan Youth Using AI To Make KSh 50k Per Month</p></div></div>
 <div class="card" onclick="openStory('tech-starlink')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400" alt="Starlink"><div class="card-content"><small style="color:#0ea5e9;font-weight:bold;">INTERNET</small><p style="font-weight:bold;">Starlink Cuts Price In Kenya - Kenyans Ditch Slow WiFi</p></div></div>
 <div class="card" onclick="openStory('bitcoin-quantum-crash')" tabindex="0" role="button"><img src="bitcoin.png" alt="Bitcoin price crash"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">BUSINESS • CRYPTO</small><p style="font-weight:bold;">Bitcoin Loses Trillions in Value as AI and Quantum Computing Fears Shake Global Cryptocurrency Market</p></div></div>
 <div class="card" onclick="openStory('tech-safaricom5g')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400" alt="5G"><div class="card-content"><small style="color:#0ea5e9;font-weight:bold;">5G</small><p style="font-weight:bold;">Safaricom 5G Now In Bungoma - What It Means For You</p></div></div>
@@ -837,18 +1399,20 @@ body{background:#f5f6f8}
 <div class="card" onclick="openStory('story-youth-crisis')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400" alt="Kenya youth"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">SOCIETY • YOUTH</small><p style="font-weight:bold;">The Silent Crisis: Why Kenya's Youth Are Smiling In Public But Suffering In Silence</p></div></div>
 <div class="card" onclick="openStory('story-ebola-quarantine-court')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=400" alt="Ebola Quarantine Centre Court Ruling"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH • URGENT</small><p style="font-weight:bold;">Ebola Quarantine Centre Row: Court Blocks US-Backed Facility as Kenya Faces Public Health Questions</p></div></div>
 <div class="card" onclick="openStory('story-hiv-bungoma')" tabindex="0" role="button"><img src="hiv.png" alt="HIV Awareness"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH</small><p style="font-weight:bold;">Kenya's HIV Infections Decline, But Is Bungoma's Young Generation Safe? Kibabii University at the Centre of the Conversation</p></div></div>
+<div class="card" onclick="openStory('kenya-us-health-deal')" tabindex="0" role="button"><img src="health-deal.png" alt="Kenya-US Health Deal"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">HEALTH • NAIROBI</small><p style="font-weight:bold;">Kenya-US Health Deal In Shock Ruling: Court Nullifies KSh208 Billion Agreement Over Constitutional And Data Privacy Concerns</p></div></div>
 </div></div>
 </section>
 <section id="page-education" class="page" aria-label="Education">
 <div class="section">
   <h3 style="border-left:4px solid #38bdf8;padding-left:10px;">EDUCATION</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
+    <div class="card" onclick="openStory('education-six-laws')" tabindex="0" role="button"><img src="education.png" alt="Ruto signs education laws"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">POLITICS • NAIROBI</small><p style="font-weight:bold;">Beyond CBC: The Six Education Laws Ruto Has Signed and What They Mean for Kenya's Future</p></div></div>
     <div class="card" onclick="openStory('ruto-internship')" tabindex="0" role="button"><img src="RutoKMTC.png" alt="President Ruto at KMTC graduation"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">EDUCATION • NAIROBI</small><p style="font-weight:bold;">Ruto Announces 100,000 Government Internship Slots as New Funding Plan Targets University, KMTC and TVET Students</p></div></div>
 <div class="card" onclick="openStory('story-helb-crisis')" tabindex="0" role="button"><img src="Helb.png" alt="Helb funding crisis"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">University Education 2026</small><p style="font-weight:bold;">The reported Sh86.7 billion cumulative HELB deficit and the 380,000 students awaiting funding make this question increasingly urgent.</p><small style="color:gray;">For university students</small></div></div>
 <div class="card" onclick="openStory('edu-funding')" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400" alt="University"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">UNIVERSITY</small><p style="font-weight:bold;">New University Funding Model: Who Pays What?</p><small style="color:gray;">HELB, scholarship, household contribution</small></div></div>
 <div class="card" onclick="openStory('story-kibabii-graduation')" tabindex="0" role="button"><img src="kibu.png" alt="Kibabii University Graduation"><div class="card-content"><small style="color:#0284c7;font-weight:bold;">EDUCATION</small><p style="font-weight:bold;">Kibabii University Set For 11th Graduation Ceremony In Major Academic Milestone</p><small style="color:gray;">Nov 20, 2026 • Bungoma • Honorary degree for Governor Lusaka</small></div></div>
 <div class="card reveal" onclick="openStory('kibabii-exams')" tabindex="0" role="button"><img src="https://kibu.ac.ke/wp-content/uploads/2020/10/entrance.jpg" alt="Kibabii University students"><div class="card-content"><small style="color:#dc2626;font-weight:bold;">KIBABII • EXAMS</small><p style="font-weight:bold;">Kibabii University Faces Pressure as December Examinations Loom After Lecturers' Strike</p><small style="color:gray;">By Joshua Maundu • Nov 10, 2026 • Click to read</small></div></div>
-  </div>
+</div>
 </div>
 </section>
 <section id="page-features" class="page" aria-label="Features">
@@ -873,9 +1437,9 @@ body{background:#f5f6f8}
       <span class="story-dot">•</span>
       <small id="storyDate"></small>
     </div>
-    <img class="main" id="storyImg" src="" alt="Story image">
-    <p class="story-caption">Photo: Mambo.ke / Courtesy</p>
     <div class="story-content">
+      <img class="main" id="storyImg" src="" alt="Story image">
+      <p class="story-caption">Photo: Mambo.ke / Courtesy</p>
       <small id="storySmall" style="color:#dc2626;font-weight:800"></small>
       <h2 id="storyTitle"></h2>
       <p class="byline"><b>By Joshua Maundu | Mambo.ke Media</b> <span>— Bungoma, Kenya</span></p>
@@ -904,22 +1468,49 @@ body{background:#f5f6f8}
   </div>
 </div>
 <div class="poll-box" id="pollBox"><h3>🗳️ POLL: Who should be the opposition flag bearer in 2027 general elections?</h3><button class="poll-btn" onclick="votePoll('Kalonzo')">Kalonzo Musyoka</button><button class="poll-btn" onclick="votePoll('Matiangi')">Fred Matiang'i</button><button class="poll-btn" onclick="votePoll('Sifuna')">Edwin Sifuna</button><div id="pollResult"></div></div>
+<section class="subscribe-strip" id="newsletterPopup" aria-label="Subscribe to Mambo.ke updates" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="subscribe-panel"><button type="button" class="newsletter-popup-close" onclick="closeNewsletterPopup()" aria-label="Close subscription">×</button>
+    <div class="subscribe-copy">
+      <span class="eyebrow">THE MAMBO.KE DIGITAL NEWSPAPER</span>
+      <strong>Bringing stories Straight to your screen, at your comfort.</strong>
+      <small>Get breaking news  alerts and the stories shaping Kenya and East Africa and the world.</small>
+    </div>
+    <div class="subscribe-action">
+      <form id="newsletterSubscribeForm" class="newsletter-email-form">
+        <label for="newsletterEmail">GET STORY ALERTS BY EMAIL</label>
+        <div class="newsletter-email-row"><input id="newsletterEmail" type="email" name="email" placeholder="Enter your email address" autocomplete="email" maxlength="254" required><button class="email-subscribe-cta" id="newsletterSubscribeButton" type="submit">Subscribe →</button></div>
+        <p id="newsletterSubscribeStatus" class="newsletter-status" role="status" aria-live="polite">We will email you a confirmation link. Alerts start after you confirm.</p>
+      </form>
+      <div class="browser-alerts"><span>Or enable instant browser alerts</span><div id="webpushr-subscription-button" data-subscriber-count-text=" already subscribed" data-background-color="#facc15"></div></div>
+    </div>
+  </div>
+</section>
 <footer class="footer">
 <div class="footer-wrap"><div><img src="logo.png" class="footer-logo-img" alt="Mambo.ke"><div class="footer-logo" style="margin-top:10px">MAMBO.KE MEDIA<small>Stay informed, engaged and entertained • By Joshua Maundu</small></div><p style="margin-top:12px">Kenya's independent digital media from Nairobi to the world. Business, tech, people and real impactful stories. Founded by Joshua Maundu in Bungoma.</p><div class="footer-social"><a href="https://wa.me/254710106060" aria-label="WhatsApp">WA</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="YouTube">YT</a></div></div>
-<p><a href="#" onclick="showPage('trending',document.querySelectorAll('.menu a')[1]);return false;">Crime & Justice</a><br><a href="#" onclick="showPage('politics',document.querySelectorAll('.menu a')[2]);return false;">Politics</a><br><a href="#" onclick="showPage('sports',document.querySelectorAll('.menu a')[3]);return false;">Sports</a><br><a href="#" onclick="showPage('business',document.querySelectorAll('.menu a')[4]);return false;">Business</a><br><a href="#" onclick="showPage('entertainment',document.querySelectorAll('.menu a')[5]);return false;">Entertainment</a><br><a href="#" onclick="showPage('tech',document.querySelectorAll('.menu a')[6]);return false;">Tech & World News</a><br><a href="#" onclick="showPage('health',document.querySelectorAll('.menu a')[7]);return false;">Health</a><br><a href="#" onclick="showPage('education',document.querySelectorAll('.menu a')[8]);return false;">Education</a><br><a href="#" onclick="showPage('features',document.querySelectorAll('.menu a')[9]);return false;">⭐ Feature Stories</a></p>
-<div><h4>COMPANY</h4><p><a href="#" onclick="openInfo('about');return false;">About Us</a><br><a href="#" onclick="openInfo('team');return false;">Our Team</a><br><a href="#" onclick="openInfo('contact');return false;">Contact</a><br><a href="#" onclick="openInfo('advertise');return false;">Advertise With Us</a><br><a href="#" onclick="openInfo('admin');return false;">Admin Panel</a></p></div>
+<p><a href="#" onclick="showPage('crime-justice',document.querySelector('.menu a[onclick*=crime]'));return false;">Crime & Justice</a><br><a href="#" onclick="showPage('politics',document.querySelectorAll('.menu a')[2]);return false;">Politics</a><br><a href="#" onclick="showPage('sports',document.querySelectorAll('.menu a')[3]);return false;">Sports</a><br><a href="#" onclick="showPage('business',document.querySelectorAll('.menu a')[4]);return false;">Business</a><br><a href="#" onclick="showPage('entertainment',document.querySelectorAll('.menu a')[5]);return false;">Entertainment</a><br><a href="#" onclick="showPage('tech',document.querySelectorAll('.menu a')[6]);return false;">Tech & World News</a><br><a href="#" onclick="showPage('health',document.querySelectorAll('.menu a')[7]);return false;">Health</a><br><a href="#" onclick="showPage('education',document.querySelectorAll('.menu a')[8]);return false;">Education</a><br><a href="#" onclick="showPage('features',document.querySelectorAll('.menu a')[9]);return false;">⭐ Feature Stories</a></p>
+<div><h4>COMPANY</h4><p><a href="#" onclick="openInfo('about');return false;">About Us</a><br><a href="#" onclick="openInfo('team');return false;">Our Team</a><br><a href="#" onclick="openInfo('contact');return false;">Contact</a><br><a href="#" onclick="openInfo('advertise');return false;">Advertise With Us</a><br><a href="/admin.html">Admin Dashboard</a></p></div>
 <div><h4>CONTACT - TAP TO REACH US</h4><p><a href="https://maps.google.com/?q=Bungoma+County,Kenya" target="_blank">📍 Bungoma County, Kenya</a><br><a href="mailto:maundujoshua512@gmail.com">✉️ maundujoshua512@gmail.com</a><br><a href="tel:+254710106060">📞 +254 710 106 060 - Tap to Call</a><br><a href="https://wa.me/254710106060" target="_blank">💬 WhatsApp Us - Tap to Chat</a><br><a href="#" onclick="openInfo('contact');return false;">📝 Send Us A Story Tip</a></p></div></div>
 <div class="footer-bottom"><div>© 2026 Mambo.ke Media • Founded by Joshua Maundu • Made in Bungoma</div><div><a href="#" onclick="openInfo('privacy');return false;" style="color:#94a3b8;">Privacy</a> • <a href="#" onclick="openInfo('terms');return false;" style="color:#94a3b8;">Terms</a> • <a href="#" onclick="openInfo('about');return false;" style="color:#94a3b8;">About</a></div></div>
 </footer>
 <script src="stories.js"></script>
 <script>
+
+function openNewsletterPopup(){const p=document.getElementById('newsletterPopup');if(!p)return;p.classList.add('newsletter-open');p.setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('newsletterEmail')?.focus(),100);}
+function closeNewsletterPopup(){const p=document.getElementById('newsletterPopup');if(!p)return;p.classList.remove('newsletter-open');p.setAttribute('aria-hidden','true');}
+document.getElementById('newsletterPopup')?.addEventListener('click',e=>{if(e.target.id==='newsletterPopup')closeNewsletterPopup();});
+function applyReaderPreferences(){let theme=localStorage.getItem('mamboReaderTheme')||'system';const dark=theme==='dark'||(theme==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.body.classList.toggle('mambo-site-dark',dark);const size=Number(localStorage.getItem('mamboReaderTextSize')||18);document.documentElement.style.setProperty('--mambo-reader-font',size+'px');document.body.classList.toggle('mambo-reduce-motion',localStorage.getItem('mamboReduceMotion')==='1');const t=document.getElementById('mamboThemeChoice'),z=document.getElementById('mamboTextSize'),r=document.getElementById('mamboReduceMotion');if(t)t.value=theme;if(z)z.value=String(size);if(r)r.checked=localStorage.getItem('mamboReduceMotion')==='1';}
+function saveReaderPreferences(){localStorage.setItem('mamboReaderTheme',document.getElementById('mamboThemeChoice').value);localStorage.setItem('mamboReaderTextSize',document.getElementById('mamboTextSize').value);localStorage.setItem('mamboReduceMotion',document.getElementById('mamboReduceMotion').checked?'1':'0');applyReaderPreferences();}
+['mamboThemeChoice','mamboTextSize','mamboReduceMotion'].forEach(id=>document.getElementById(id)?.addEventListener('change',saveReaderPreferences));
+function renderSelectedTrending(){const host=document.getElementById('trendingStoriesGrid');if(!host)return;fetch('/api/content',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;let ids=d?.settings?.trending_story_ids;if(typeof ids==='string'){try{ids=JSON.parse(ids)}catch(_){ids=[]}}const all=Array.isArray(d.stories)?d.stories.filter(s=>s.status==='published'):[];const cms=window.mamboCmsStories||Object.fromEntries(all.map(x=>[x.id,{...x,cat:x.category,img:x.image}]));window.mamboCmsStories=cms;const legacy=typeof STORIES!=='undefined'?STORIES:{};let pool=Array.isArray(ids)&&ids.length?ids.map(id=>cms[id]||legacy[id]||all.find(x=>x.id===id)).filter(Boolean):all.map(s=>cms[s.id]||s);pool=pool.filter(s=>s.status===undefined||s.status==='published');const unique=[...new Map(pool.map(s=>[s.id||s.title,s])).values()];for(let i=unique.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[unique[i],unique[j]]=[unique[j],unique[i]];}const chosen=unique.slice(0,5);if(!chosen.length){host.innerHTML='<p class="muted">No trending stories are available yet.</p>';return;}host.innerHTML=chosen.map(s=>{const id=s.id||Object.keys({...cms,...legacy}).find(k=>(cms[k]||legacy[k])===s)||'';const img=s.img||s.image||'';return `<article class="card trending-pick" role="button" tabindex="0" onclick="openStory('${String(id).replace(/'/g,"\\'")}')"><img src="${String(img).replace(/"/g,'&quot;')}" alt="${String(s.title||'').replace(/"/g,'&quot;')}" loading="lazy"><div class="card-content"><small>${String(s.cat||s.category||'TRENDING').replace(/</g,'&lt;')}</small><p><strong>${String(s.title||'').replace(/</g,'&lt;')}</strong></p><small>Read story →</small></div></article>`}).join('');}).catch(()=>{});} 
+window.addEventListener('DOMContentLoaded',()=>{applyReaderPreferences();renderSelectedTrending();document.getElementById('trendingStoriesGrid')?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.trending-pick')){e.preventDefault();e.target.click();}});});
+
 const INFOS={
 about:{cat:'ABOUT US',title:'About Mambo.ke Media - By Joshua Maundu',img:'logo.png',body:`<p><b>Mambo.ke Media</b> was founded in 2026 in Bungoma, Makueni County by <b>Joshua Maundu</b>.</p><p>We cover Politics, Sports, Business, Entertainment, Tech, Health, Education, World News and Human Stories. From Bungoma to the world.</p><p>Our mission: Stay informed, engaged and entertained. No fake news. No tribalism. Just truth.</p><p>Contact: maundujoshua512@gmail.com | +254 710 106 060</p><h3>Joshua Maundu – Biography and Professional Profile</h3><p><b>Joshua Maundu</b> is a Kenyan journalist, digital media entrepreneur and the Chief Executive Officer (CEO) of Mambo.ke Digital Media, an independent digital publishing platform operating through <a href="https://mamboke.co/" target="_blank" rel="noopener">MamboKe.co</a>.</p><p>Born in <b>Mwitasyano, Kenya</b>, Joshua has developed a passion for journalism, storytelling, broadcasting and digital communication.</p><p>He is associated with Kibabii University, where he has pursued studies in Journalism and Mass Communication. Following his undergraduate studies, he aspires to pursue postgraduate education, with interests in Data Journalism and Communication Studies.</p><p>As the CEO of Mambo.ke Digital Media, Joshua is involved in developing a platform that covers news, current affairs, education, technology, health, entertainment, lifestyle and African cultural heritage.</p><p>His ambition is to contribute to the transformation of Kenya's media landscape through innovative digital journalism, responsible storytelling and media entrepreneurship.</p><p>Joshua Maundu represents an emerging generation of Kenyan media professionals seeking to combine academic development, journalism and digital innovation to create meaningful media platforms.</p>`},
 team:{cat:'OUR TEAM',title:'Our Team - Mambo.ke Media',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800',body:`<p><b>Founder & Editor-in-Chief:</b> Joshua Maundu - Bungoma</p><p><b>Reporters:</b> Community reporters in Nairobi, Makueni, Kabarnet, Mombasa and Kisumu. You can be one too!</p><p><b>Want to join?</b> Send your name + county + 1 story idea to maundujoshua512@gmail.com or WhatsApp +254 710 106 060.</p><p>We believe: If you have a phone, you have a media house.</p>`},
-contact:{cat:'CONTACT US',title:'Contact Mambo.ke - Send Us A Story Tip',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p><b>Have a story? We want it!</b></p><p>📍 Bungoma County, Kenya<br>✉️ Email: maundujoshua512@gmail.com<br>📞 Call: +254 710 106 060<br>💬 WhatsApp: <a href="https://wa.me/254710106060">Tap here to WhatsApp us</a></p><p><b>Send us:</b> News tip, photo, video, business advert, or your opinion. We reply within 24 hours.</p><p>For adverts: 1 day advert from KSh 500. Contact us for rates.</p>`},
+contact:{cat:'CONTACT US',title:'Contact Mambo.ke - Send Us A Story Tip',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p><b>Have a story? We want it!</b></p><p>📍 Bungoma County, Kenya<br>✉️ Email: maundujoshua512@gmail.com<br>📞 Call: +254 710 106 060<br>💬 WhatsApp: <a href="https://wa.me/254710106060">Tap here to WhatsApp us</a></p><p><b>Send us:</b> News tip, photo, video, business advert, or your opinion. We reply within 24 hours.</p><p>For adverts: 1 day advert from KSh 500. Contact us for rates.</p><p><button type=\"button\" onclick=\"openContactForm('contact')\">Send a message to the newsroom</button></p>`},
 advertise:{cat:'ADVERTISE',title:'Advertise With Mambo.ke - Reach Kenya',img:'https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800',body:`<p>Want customers in Bungoma, Nairobi, Mombasa and beyond? Advertise on Mambo.ke.</p><p><b>Rates:</b> Banner 1 week KSh 1,000 | Story feature KSh 1,500 | Business interview KSh 2,000</p><p>Your advert will be seen by thousands. Contact: maundujoshua512@gmail.com | WhatsApp +254 710 106 060</p>`},
-admin:{cat:'ADMIN',title:'Admin Panel - Mambo.ke',img:'admin panel.png',body:`<p>This is the Admin area for Joshua Maundu only.</p><p>To add a new story: Open QuickEdit, find STORIES, add new story, save and upload to Netlify.</p><p>For help, WhatsApp +254 710 106 060</p>`},
-privacy:{cat:'PRIVACY',title:'Privacy Policy - Mambo.ke Media',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p>We respect your privacy. We do not sell your data. Comments are stored only on your phone (local storage). We use Google Analytics to see how many people visit, not who you are.</p><p>If you want your comment removed, contact us: maundujoshua512@gmail.com</p>`},
+admin:{cat:'ADMIN',title:'Mambo.ke Newsroom Control Room',img:'logo.png',body:`<p>The private newsroom control room lets authorised editors create and publish stories, choose the homepage main story, manage breaking headlines, control the advert banner, review reader tips and manage newsletter subscribers.</p><p><a href="/admin.html">Open the secure Mambo.ke admin dashboard</a>. Sign-in requires the newsroom admin password.</p>`},
+privacy:{cat:'PRIVACY',title:'Privacy Policy - Mambo.ke Media',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p>We respect your privacy and do not sell personal information. If you subscribe, we collect your email address to send Mambo.ke story alerts after you confirm your subscription. You can unsubscribe using the link in any newsletter email.</p><p>If you send a news tip, contact message or advertising inquiry, we collect the details you submit so our newsroom can review and respond. Subscription and inquiry records are stored in our hosted database, and email delivery is handled by our email service provider.</p><p>We limit access to these records to legitimate site operations and newsroom follow-up. Do not include highly sensitive personal information in a news tip or contact message.</p><p>For questions or data removal requests, contact: maundujoshua512@gmail.com</p>`},
 terms:{cat:'TERMS',title:'Terms Of Use - Mambo.ke Media',img:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800',body:`<p>All stories on Mambo.ke are for information and entertainment. Do not copy without credit. Opinions in comments are from readers, not Mambo.ke.</p><p>We do our best to verify news, but always check official sources for health and emergency info.</p>`}
 };
 let currentStory='';
@@ -931,11 +1522,30 @@ const breakingNews = [
   { text: STORIES["ruto-dares-opposition"].title, story: "ruto-dares-opposition" },
 ];
 let breakingIndex=0; let breakingTimer=null;
-function showBreaking(i){breakingIndex=i;const el=document.getElementById('breakingText');if(!el) return;el.classList.add('out');setTimeout(()=>{el.textContent=breakingNews[i].text;el.classList.remove('out');el.style.animation='none';void el.offsetWidth;el.style.animation='';},350);document.querySelectorAll('.breaking-dots span').forEach((d,idx)=>{d.classList.toggle('active',idx===i)});const prog=document.getElementById('breakingProgress');if(prog){prog.style.animation='none';void prog.offsetWidth;prog.style.animation='';}}
-function nextBreaking(){showBreaking((breakingIndex+1)%breakingNews.length);}
+// Keep the clickable breaking headline and its story ID in sync at all times.
+let breakingDisplayedStoryId=breakingNews[0]?.story||'';
+function showBreaking(i){
+  if(!Array.isArray(breakingNews)||!breakingNews.length)return;
+  const safeIndex=((Number(i)||0)%breakingNews.length+breakingNews.length)%breakingNews.length;
+  const item=breakingNews[safeIndex];
+  if(!item||!item.story)return;
+  breakingIndex=safeIndex;
+  breakingDisplayedStoryId=String(item.story);
+  const el=document.getElementById('breakingText');
+  if(el){
+    el.classList.add('out');
+    // Update immediately so a click during the fade opens the headline now displayed.
+    el.textContent=String(item.text||'');
+    requestAnimationFrame(()=>el.classList.remove('out'));
+  }
+  document.querySelectorAll('.breaking-dots span').forEach((d,idx)=>d.classList.toggle('active',idx===safeIndex));
+  const prog=document.getElementById('breakingProgress');
+  if(prog){prog.style.animation='none';void prog.offsetWidth;prog.style.animation='';}
+}
+function nextBreaking(){if(breakingNews.length)showBreaking((breakingIndex+1)%breakingNews.length);}
 function goBreaking(i){showBreaking(i);restartBreaking();}
-function openBreaking(){openStory(breakingNews[breakingIndex].story);}
-function restartBreaking(){clearInterval(breakingTimer);breakingTimer=setInterval(nextBreaking,4000);}
+function openBreaking(){const id=breakingDisplayedStoryId||breakingNews[breakingIndex]?.story;if(id)openStory(id);}
+function restartBreaking(){clearInterval(breakingTimer);breakingTimer=setInterval(nextBreaking,Math.max(3000,Number(window.mamboBreakingInterval)||4000));}
 function pauseBreaking(){clearInterval(breakingTimer);const p=document.getElementById('breakingProgress');if(p)p.style.animationPlayState='paused';}
 function resumeBreaking(){const p=document.getElementById('breakingProgress');if(p)p.style.animationPlayState='running';restartBreaking();}
 restartBreaking();
@@ -949,9 +1559,9 @@ function closeMainMenu(){
  const menu=document.getElementById('mainMenu');
  if(menu) menu.classList.remove('show');
  const button=document.querySelector('.hamburger');
- if(button){button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu');button.textContent='☰';}
+ if(button){button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Expand menu');button.textContent='☰';}
 }
-document.addEventListener('keydown',function(event){if(event.key==='Escape')closeMainMenu();});
+document.addEventListener('keydown',function(event){if(event.key==='Escape'){closeMainMenu();closeNewsletterPopup();}});
 function showPage(name,btn){
  const pg=document.getElementById('page-'+name);
  if(!pg){console.warn('Mambo.ke: missing page container #page-'+name);return false;}
@@ -960,22 +1570,36 @@ function showPage(name,btn){
  document.querySelectorAll('.menu a').forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current');});
  if(btn){btn.classList.add('active');btn.setAttribute('aria-current','page');}
  closeMainMenu();
- window.scrollTo({top:0,behavior:'smooth'});setTimeout(initReveal,100);return true;
+ window.scrollTo({top:0,behavior:'smooth'});setTimeout(initReveal,100);
+ const activeTab=btn||document.querySelector('.menu a.active');if(activeTab&&activeTab.scrollIntoView)activeTab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+ return true;
 }
 function showTab(name,btn){document.getElementById('tab-tech').style.display=name==='tech'?'block':'none';document.getElementById('tab-world').style.display=name==='world'?'block':'none';document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 function openStory(id){
-    currentStoryId = id;
- const s=STORIES[id];if(!s){console.warn('Mambo.ke: story not found:',id);return false;}
- currentStory=id;
- document.getElementById('storyCat').textContent='DIGITAL MEDIA • '+s.cat;
- document.getElementById('storySmall').textContent=s.cat;
- const title=document.getElementById('storyTitle');title.textContent=s.title;
- title.style.animation='none';void title.offsetWidth;title.style.animation='';
- const image=document.getElementById('storyImg');image.src=s.img;image.alt=s.title;
- document.getElementById('storyBody').innerHTML=s.body;
- const m=document.getElementById('storyModal');m.style.display='block';document.body.style.overflow='hidden';m.scrollTop=0;
- loadComments(document.querySelector('.comment-box'));document.querySelector('.comment-form').style.display='none';
- return true;
+  // Resolve every click from its exact story ID; never reuse the previous reader data.
+  const storyId=String(id??'').trim();
+  if(!storyId){console.warn('Mambo.ke: empty story ID');return false;}
+  const cmsStory=(window.mamboCmsStories||{})[storyId];
+  const legacyStory=(typeof STORIES!=='undefined'&&STORIES)?STORIES[storyId]:null;
+  const s=cmsStory||legacyStory;
+  if(!s){console.warn('Mambo.ke: story not found:',storyId);return false;}
+  currentStoryId=storyId;
+  currentStory=storyId;
+  const storyTitle=String(s.title||'');
+  const storyCategory=String(s.cat||s.category||'NEWS');
+  const storyImage=String(s.img||s.image||'');
+  const storyBody=String(s.body||'');
+  document.getElementById('storyCat').textContent='DIGITAL MEDIA • '+storyCategory;
+  document.getElementById('storySmall').textContent=storyCategory;
+  const title=document.getElementById('storyTitle');title.textContent=storyTitle;
+  title.style.animation='none';void title.offsetWidth;title.style.animation='';
+  const image=document.getElementById('storyImg');image.src=storyImage;image.alt=storyTitle;
+  document.getElementById('storyBody').innerHTML=storyBody;
+  const m=document.getElementById('storyModal');m.style.display='block';document.body.style.overflow='hidden';m.scrollTop=0;
+  const commentBox=document.querySelector('.comment-box');
+  loadComments(commentBox);
+  const commentForm=document.querySelector('.comment-form');if(commentForm)commentForm.style.display='none';
+  return true;
 }
 function openInfo(key){const s=INFOS[key];if(!s)return;currentStory='info-'+key;document.getElementById('storyCat').textContent='MAMBO.KE • '+s.cat;document.getElementById('storySmall').textContent=s.cat;document.getElementById('storyTitle').textContent=s.title;document.getElementById('storyImg').src=s.img;document.getElementById('storyImg').alt=s.title;document.getElementById('storyBody').innerHTML=s.body;const m=document.getElementById('storyModal');m.style.display='block';document.body.style.overflow='hidden';m.scrollTop=0;loadComments(document.querySelector('.comment-box'));document.querySelector('.comment-form').style.display='none';}
 function closeStory(){document.getElementById('storyModal').style.display='none';document.body.style.overflow='auto';}
@@ -1182,37 +1806,56 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
-
-
 <script>
-/* Email member flow. Uses the Vercel serverless API routes in /api.
-   Never store passwords or subscriber addresses in browser localStorage. */
+/* Mambo.ke reader accounts: cookie-backed password login and email OTP recovery. */
 (function(){
-  const overlay=document.getElementById('memberPanel');
-  const form=document.getElementById('memberEmailForm');
-  const email=document.getElementById('memberEmail');
-  const status=document.getElementById('memberStatus');
-  const submit=document.getElementById('memberSubmit');
-  const consent=document.getElementById('memberConsent');
-  let mode='subscribe';
-  window.openMemberPanel=function(next){switchMemberMode(next||'subscribe');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>email.focus(),80);};
-  window.closeMemberPanel=function(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';};
-  window.switchMemberMode=function(next){mode=next==='login'?'login':'subscribe';document.getElementById('memberSubscribeTab').classList.toggle('active',mode==='subscribe');document.getElementById('memberLoginTab').classList.toggle('active',mode==='login');document.getElementById('memberTitle').textContent=mode==='subscribe'?'Never miss a story.':'Welcome back.';document.querySelector('.member-intro').textContent=mode==='subscribe'?'Get new headlines and important updates delivered to your inbox.':'Enter your email and we’ll send you a secure sign-in link.';consent.style.display=mode==='subscribe'?'flex':'none';submit.innerHTML=mode==='subscribe'?'Subscribe to email alerts <span>→</span>':'Email me a sign-in link <span>→</span>';status.textContent='';status.classList.remove('error');};
-  overlay.addEventListener('click',e=>{if(e.target===overlay)closeMemberPanel();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeMemberPanel();});
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();const address=email.value.trim().toLowerCase();if(!email.checkValidity())return;
-    const route=mode==='subscribe'?'/api/newsletter/subscribe':'/api/auth/magic-link';
-    submit.disabled=true;submit.textContent='Please wait…';status.classList.remove('error');status.textContent='';
-    try{
-      const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:address,source:'mambo.ke'})});
-      let data={};try{data=await response.json();}catch(_){}
-      if(!response.ok)throw new Error(data.message||'We could not complete that request. Please try again.');
-      status.textContent=data.message||(mode==='subscribe'?'Check your inbox to confirm your subscription.':'Check your inbox for your secure sign-in link.');form.reset();
-    }catch(err){status.textContent=err.message==='Failed to fetch'?'Email sign-up is not connected yet. The site needs its newsletter/auth backend configured before email alerts can go live.':err.message;status.classList.add('error');}
-    finally{submit.disabled=false;submit.innerHTML=mode==='subscribe'?'Subscribe to email alerts <span>→</span>':'Email me a sign-in link <span>→</span>';}
-  });
+ const overlay=document.getElementById('memberPanel'),form=document.getElementById('memberEmailForm');
+ const email=document.getElementById('memberEmail'),password=document.getElementById('memberPassword');
+ const displayNameInput=document.getElementById('memberDisplayName');
+ const localNameKey=address=>'mambo_profile_name_'+String(address||'').trim().toLowerCase();
+ const suggestedName=address=>{const part=String(address||'').split('@')[0].replace(/[._-]+/g,' ').replace(/\d+/g,' ').trim();return part.replace(/\b\w/g,c=>c.toUpperCase());};
+ function fillSuggestedName(){const address=email.value.trim().toLowerCase();let saved='';try{saved=localStorage.getItem(localNameKey(address))||'';}catch(_){}if(displayNameInput&&!displayNameInput.dataset.edited)displayNameInput.value=saved||suggestedName(address);}
+ email.addEventListener('input',fillSuggestedName);
+ displayNameInput.addEventListener('input',()=>{displayNameInput.dataset.edited='1';});
+ const status=document.getElementById('memberStatus'),submit=document.getElementById('memberSubmit');
+ const consent=document.getElementById('memberConsent');const recovery=document.getElementById('passwordRecoveryPanel');
+ let mode='login';
+ window.openMemberPanel=function(next){switchMemberMode(next==='register'?'register':'login');if(displayNameInput){displayNameInput.dataset.edited='';fillSuggestedName();}overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>email.focus(),80);};
+ window.closeMemberPanel=function(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';try{sessionStorage.setItem('mambo_guest_dismissed','1');}catch(_){}};
+ window.switchMemberMode=function(next){mode=next==='register'?'register':'login';
+  const loginTab=document.getElementById('memberLoginTab'),registerTab=document.getElementById('memberSubscribeTab');
+  loginTab.classList.toggle('active',mode==='login');registerTab.classList.toggle('active',mode==='register');
+  loginTab.setAttribute('aria-selected',String(mode==='login'));registerTab.setAttribute('aria-selected',String(mode==='register'));
+  document.getElementById('memberTitle').textContent=mode==='register'?'Create your Mambo.ke account':'Welcome back';
+  document.querySelector('.member-intro').textContent=mode==='register'?'Create a free reader account with your email and a password.':'Enter your email and password to continue.';
+  password.autocomplete=mode==='register'?'new-password':'current-password';
+  password.minLength=mode==='register'?10:1;displayNameInput.required=mode==='register';consent.style.display=mode==='register'?'flex':'none';
+  document.getElementById('forgotPasswordLink').style.display=mode==='login'?'block':'none';
+  recovery.hidden=true;form.hidden=false;
+  submit.innerHTML=mode==='register'?'<span>Create my account</span><b>→</b>':'<span>Sign in securely</span><b>→</b>';
+  status.textContent='';status.classList.remove('error');};
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeMemberPanel();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeMemberPanel();});
+ form.addEventListener('submit',async e=>{e.preventDefault();const address=email.value.trim().toLowerCase(),secret=password.value,displayName=displayNameInput.value.trim();
+  if(!email.checkValidity())return;if(mode==='register'&&!displayName){status.textContent='Enter the name you want readers to see.';status.classList.add('error');displayNameInput.focus();return;}if(displayName.length>60){status.textContent='Keep your display name under 60 characters.';status.classList.add('error');return;}if(mode==='register'&&(secret.length<10||secret.length>128)){status.textContent='Use a password between 10 and 128 characters.';status.classList.add('error');return;}
+  const route=mode==='register'?'/api/auth/register':'/api/auth/login';submit.disabled=true;submit.textContent='Please wait…';status.classList.remove('error');status.textContent='';
+  try{const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:address,password:secret,displayName})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.message||'We could not complete your request.');
+   status.textContent=data.message||(mode==='register'?'Account created.':'Signed in.');if(displayName){try{localStorage.setItem(localNameKey(address),displayName);}catch(_){}}form.reset();displayNameInput.dataset.edited='';
+   if(typeof window.refreshMamboAuth==='function')await window.refreshMamboAuth();
+   setTimeout(()=>closeMemberPanel(),650);
+  }catch(err){status.textContent=err.message==='Failed to fetch'?'The account service could not be reached. Please try again.':err.message;status.classList.add('error');}
+  finally{submit.disabled=false;submit.innerHTML=mode==='register'?'<span>Create my account</span><b>→</b>':'<span>Sign in securely</span><b>→</b>';}
+ });
+ window.showPasswordRecovery=function(){if(mode!=='login')return;if(!email.checkValidity()){status.textContent='Enter your account email address first, then click Forgot password again.';status.classList.add('error');email.focus();return;}form.hidden=true;recovery.hidden=false;status.textContent='';status.classList.remove('error');const rs=document.getElementById('passwordRecoveryStatus');rs.textContent='';rs.classList.remove('error');document.getElementById('passwordOtpFields').hidden=true;document.getElementById('passwordRecoveryIntro').textContent='We will send a 6-digit verification code to your email address.';};
+ window.hidePasswordRecovery=function(){recovery.hidden=true;form.hidden=false;status.textContent='';status.classList.remove('error');};
+ window.requestPasswordOtp=async function(){const address=email.value.trim().toLowerCase(),rs=document.getElementById('passwordRecoveryStatus');if(!email.checkValidity()){status.textContent='Enter your account email address first.';status.classList.add('error');form.hidden=false;email.focus();return;}const btn=document.getElementById('sendPasswordOtp');btn.disabled=true;btn.textContent='Sending code…';rs.classList.remove('error');rs.textContent='';try{const r=await fetch('/api/auth/request-reset',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:address})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Could not send the code.');document.getElementById('passwordOtpFields').hidden=false;document.getElementById('passwordRecoveryIntro').textContent=d.message||'If an account exists for this address, a 6-digit code has been sent. Check your inbox.';document.getElementById('passwordOtp').focus();}catch(e){rs.textContent=e.message||'Could not send the code. Try again.';rs.classList.add('error');}finally{btn.disabled=false;btn.innerHTML='<span>Resend email OTP</span><b>→</b>';}};
+ window.submitPasswordReset=async function(){const address=email.value.trim().toLowerCase(),otp=document.getElementById('passwordOtp').value.trim(),newPassword=document.getElementById('newMemberPassword').value,rs=document.getElementById('passwordRecoveryStatus');if(!/^\d{6}$/.test(otp)){rs.textContent='Enter the 6-digit code from your email.';rs.classList.add('error');return;}if(newPassword.length<10||newPassword.length>128){rs.textContent='Your new password must be 10–128 characters.';rs.classList.add('error');return;}const btn=document.getElementById('resetPasswordSubmit');btn.disabled=true;btn.textContent='Updating password…';rs.classList.remove('error');rs.textContent='';try{const r=await fetch('/api/auth/reset-password',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:address,otp,password:newPassword})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Password reset failed.');status.textContent=d.message||'Password changed. You can now sign in.';recovery.hidden=true;form.hidden=false;switchMemberMode('login');password.value='';status.textContent='Password changed successfully. Sign in with your new password.';}catch(e){rs.textContent=e.message||'Password reset failed. Try again.';rs.classList.add('error');}finally{btn.disabled=false;btn.innerHTML='<span>Save new password</span><b>→</b>';}};
 })();
+window.toggleMemberPassword=function(){const pw=document.getElementById('memberPassword'),btn=document.getElementById('toggleMemberPassword');if(!pw)return;const show=pw.type==='password';pw.type=show?'text':'password';if(btn){btn.textContent=show?'Hide':'Show';btn.setAttribute('aria-label',show?'Hide password':'Show password');btn.setAttribute('aria-pressed',String(show));}};
+window.toggleRecoveryPassword=function(){const pw=document.getElementById('newMemberPassword');if(!pw)return;const show=pw.type==='password';pw.type=show?'text':'password';const btn=pw.parentElement&&pw.parentElement.querySelector('button');if(btn){btn.textContent=show?'Hide':'Show';btn.setAttribute('aria-label',show?'Hide new password':'Show new password');btn.setAttribute('aria-pressed',String(show));}};
+(function(){const loginToggle=document.getElementById('toggleMemberPassword'),recoveryToggle=document.querySelector('.recovery-password-row button');if(loginToggle&&!loginToggle.dataset.visibilityBound){loginToggle.dataset.visibilityBound='1';loginToggle.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();window.toggleMemberPassword();});}if(recoveryToggle&&!recoveryToggle.dataset.visibilityBound){recoveryToggle.dataset.visibilityBound='1';recoveryToggle.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();window.toggleRecoveryPassword();});}})();
+/* Email newsletter subscription sends a confirmation link; it does not create a reader account. */
+(function(){const form=document.getElementById('newsletterSubscribeForm');if(!form)return;const email=document.getElementById('newsletterEmail'),status=document.getElementById('newsletterSubscribeStatus'),button=document.getElementById('newsletterSubscribeButton');form.addEventListener('submit',async e=>{e.preventDefault();const address=email.value.trim().toLowerCase();if(!email.checkValidity())return;button.disabled=true;button.textContent='Sending…';status.classList.remove('error');status.textContent='';try{const r=await fetch('/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:address})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'We could not send the confirmation email.');status.textContent=d.message||'Check your inbox and click the confirmation link to subscribe.';form.reset();}catch(err){status.textContent=err.message||'Could not subscribe. Please try again.';status.classList.add('error');}finally{button.disabled=false;button.textContent='Subscribe →';}});})();
 function showMamboToast(message){const el=document.getElementById('mamboToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.mamboToastTimer);window.mamboToastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 function toggleSaveStory(){if(!currentStory)return;let saved=[];try{saved=JSON.parse(localStorage.getItem('mambo_saved_stories')||'[]');}catch(e){}if(!Array.isArray(saved))saved=[];const i=saved.indexOf(currentStory);if(i>=0){saved.splice(i,1);showMamboToast('Removed from your saved stories');}else{saved.unshift(currentStory);showMamboToast('Story saved on this device');}localStorage.setItem('mambo_saved_stories',JSON.stringify(saved));const btn=document.getElementById('saveStoryBtn');if(btn){const active=saved.includes(currentStory);btn.classList.toggle('saved',active);btn.textContent=active?'★ Saved':'☆ Save story';}}
 (function(){
@@ -1221,8 +1864,6 @@ function toggleSaveStory(){if(!currentStory)return;let saved=[];try{saved=JSON.p
  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
 })();
 </script>
-
-
 <script>
 (function(){const original=window.openStory;if(typeof original!=='function')return;window.openStory=function(){const result=original.apply(this,arguments);const btn=document.getElementById('saveStoryBtn');if(btn){let saved=[];try{saved=JSON.parse(localStorage.getItem('mambo_saved_stories')||'[]');}catch(e){}const active=Array.isArray(saved)&&saved.includes(currentStory||'');btn.classList.toggle('saved',active);btn.textContent=active?'★ Saved':'☆ Save story';}return result;};})();
 </script>
@@ -1232,9 +1873,10 @@ function toggleSaveStory(){if(!currentStory)return;let saved=[];try{saved=JSON.p
     <span class="pill" id="contactPill">💡 Send a Tip</span>
     <h3 id="contactTitle">Got a story for us?</h3>
     <p class="sub" id="contactSub">Your message goes straight to our newsroom. We reply fast.</p>
-    <input id="cName" placeholder="Your name" />
-    <input id="cEmail" placeholder="Email or  Phone" />
-    <textarea id="cMessage" placeholder="✍️ Type your message..."></textarea>
+    <input id="cName" placeholder="Your name" maxlength="120" autocomplete="name" />
+    <input id="cEmail" placeholder="Email or phone (optional)" maxlength="254" autocomplete="email" />
+    <input id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0" />
+    <textarea id="cMessage" placeholder="✍️ Type your message..." maxlength="5000"></textarea>
     <button class="send-btn" id="sendBtn" onclick="sendContactMessage()">Send Message →</button>
     <p id="cStatus"></p>
   </div>
@@ -1244,25 +1886,536 @@ let currentType = 'contact';
 function openContactForm(type){
   currentType = type;
   const isAd = type === 'advertise';
-  document.getElementById('contactPill').innerText = isAd ? '📢 Advertise With Us' : '💡 Send a Tip';
-  document.getElementById('contactTitle').innerText = isAd ? 'Grow your business with Mambo.ke' : 'Got a story for us?';
-  document.getElementById('contactSub').innerText = isAd ? 'Tell us about your business and we will send you our rates.' : 'Your message goes straight to our newsroom. We reply fast.';
+  const isContact = type === 'contact';
+  document.getElementById('contactPill').innerText = isAd ? '📢 Advertise With Us' : (isContact ? '✉️ Contact Us' : '💡 Send a Tip');
+  document.getElementById('contactTitle').innerText = isAd ? 'Grow your business with Mambo.ke' : (isContact ? 'Contact the Mambo.ke newsroom' : 'Got a story for us?');
+  document.getElementById('contactSub').innerText = isAd ? 'Tell us about your business and we will send you our rates.' : (isContact ? 'Send a question or feedback to our newsroom.' : 'Your message goes straight to our newsroom. We reply fast.');
   document.getElementById('contactModal').classList.add('open');
   document.getElementById('cStatus').innerText = '';
 }
 function closeContactForm(){ document.getElementById('contactModal').classList.remove('open'); }
 async function sendContactMessage(){
-  const name = document.getElementById('cName').value;
-  const email = document.getElementById('cEmail').value;
-  const message = document.getElementById('cMessage').value;
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const message = document.getElementById('cMessage').value.trim();
+  const website = document.getElementById('cWebsite').value;
   const btn = document.getElementById('sendBtn');
   const status = document.getElementById('cStatus');
-  if(!message){ status.innerText = 'Please type a message first'; status.style.color='red'; return; }
-  btn.innerText = 'Sending... ⏳';
-  const res = await fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, message, subject: currentType }) });
-  if(res.ok){ status.innerText = '✅ Sent! Thank you, we will get back to you soon.'; status.style.color='green'; document.getElementById('cMessage').value=''; btn.innerText='Send Message →'; setTimeout(closeContactForm,1800); }
-  else{ status.innerText='❌ Failed, try again'; status.style.color='red'; btn.innerText='Send Message →'; }
+  if(!message){ status.innerText = 'Please type a message first.'; status.style.color='red'; return; }
+  if(message.length > 5000){ status.innerText = 'Please keep your message under 5,000 characters.'; status.style.color='red'; return; }
+  btn.disabled = true;
+  btn.innerText = 'Sending...';
+  status.innerText = '';
+  try {
+    const res = await fetch('/api/contact', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      credentials:'same-origin',
+      body: JSON.stringify({ name, email, message, subject: currentType, website })
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || !data.ok) throw new Error(data.message || 'We could not send your message. Please try again.');
+    status.innerText = data.message || 'Thank you. Your message has been received.';
+    status.style.color = data.notificationSent === false ? '#a16207' : 'green';
+    document.getElementById('cMessage').value = '';
+    document.getElementById('cName').value = '';
+    document.getElementById('cEmail').value = '';
+    if(data.notificationSent !== false) setTimeout(closeContactForm, 2200);
+  } catch(error) {
+    status.innerText = error.message || 'Network error. Please try again.';
+    status.style.color = 'red';
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Send Message →';
+  }
 }
 </script>
+<script>
+// Mambo.ke installable app support (Android, desktop and iOS Home Screen).
+(function(){
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Mambo.ke offline support unavailable', err)));
+  }
+  const installBtn = document.getElementById('installAppBtn');
+  if (!installBtn) return;
+  let installPrompt = null;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+  if (isIos) {
+    installBtn.style.display = 'inline-block';
+    installBtn.addEventListener('click', () => alert('To install Mambo.ke on iPhone: tap the Share button in Safari, then choose “Add to Home Screen”, and tap Add.'));
+  }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); installPrompt = event; installBtn.style.display = 'inline-block';
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null; installBtn.style.display = 'none';
+  });
+  window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; installPrompt = null; });
+})();
+</script>
+
+<script>
+/* Mambo.ke reader profile: server session remains authoritative; profile photo is a local presentation preference. */
+(function(){
+ const header=document.getElementById('mamboAuthButton');
+ const floating=document.getElementById('mamboFloatingAuth');
+ const strip=document.getElementById('mamboAccountStrip');
+ const stripEmail=document.getElementById('mamboAccountStripEmail');
+ const stripAvatar=document.getElementById('mamboAccountStripAvatar');
+ const profileOverlay=document.getElementById('mamboProfileOverlay');
+ const profileEmail=document.getElementById('mamboProfileEmail');
+ const profileNameInput=document.getElementById('mamboProfileDisplayName');
+ const profileTitle=document.getElementById('mamboProfileTitle');
+ const profileAvatar=document.getElementById('mamboProfileAvatar');
+ const photoInput=document.getElementById('mamboProfilePhotoInput');
+ const photoStatus=document.getElementById('mamboProfilePhotoStatus');
+ let authenticated=false,currentUserEmail='',serverPhoto='';
+ const photoKey=()=> 'mambo_profile_photo_'+(currentUserEmail||'').toLowerCase();
+ const nameKey=()=> 'mambo_profile_name_'+(currentUserEmail||'').toLowerCase();
+ function displayName(){let saved='';try{saved=localStorage.getItem(nameKey())||'';}catch(_){}if(saved)return saved;const part=(currentUserEmail.split('@')[0]||'Reader').replace(/[._-]+/g,' ').replace(/\d+/g,' ').trim();return part.replace(/\b\w/g,c=>c.toUpperCase())||'Reader';}
+ function savedPhoto(){try{return localStorage.getItem(photoKey())||'';}catch(_){return '';}}
+ const defaultAvatar='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#263449"/><circle cx="50" cy="36" r="18" fill="#dbe4f0"/><path d="M17 91c3-20 16-31 33-31s30 11 33 31" fill="#dbe4f0"/></svg>');
+ function activePhoto(){return savedPhoto()||serverPhoto||defaultAvatar;}
+ function paintAuth(){
+  const image=authenticated&&currentUserEmail?activePhoto():defaultAvatar;
+  const headerAvatar=document.getElementById('mamboHeaderAvatar');
+  if(headerAvatar)headerAvatar.src=image;
+  header.setAttribute('aria-label',authenticated&&currentUserEmail?'Open profile for '+currentUserEmail:'Sign in or create an account');
+  header.setAttribute('title',authenticated&&currentUserEmail?currentUserEmail:'Sign in or create an account');
+  header.classList.toggle('is-signed-in',!!(authenticated&&currentUserEmail));
+  floating.hidden=!!(authenticated&&currentUserEmail);
+  const t=document.getElementById('mamboFloatingAuthText');if(t)t.textContent='Sign in';
+  // Keep the legacy strip values in sync for compatibility, but never display a second identity row.
+  if(strip){strip.classList.remove('visible');}
+  if(stripEmail)stripEmail.textContent=authenticated?currentUserEmail:'';
+  if(stripAvatar)stripAvatar.src=image;
+ }
+ async function refreshAuth(){
+  try{
+   const r=await fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'});
+   const d=await r.json();
+   authenticated=!!(r.ok&&d.authenticated);
+   currentUserEmail=authenticated?(d.email||''):'';
+   // Accommodate a Google/OAuth photo if the server already exposes one; email/password login alone cannot fetch Google photos.
+   serverPhoto=authenticated?(d.picture||d.photoURL||d.avatarUrl||d.avatar||''):'';
+  }catch(_){authenticated=false;currentUserEmail='';serverPhoto='';}
+  paintAuth();
+ }
+ window.refreshMamboAuth=refreshAuth;
+ window.openMamboProfile=function(){
+  if(!authenticated){window.openMemberPanel('login');return;}
+  profileEmail.textContent=currentUserEmail;
+  profileNameInput.value=displayName();profileTitle.textContent=displayName();
+  profileAvatar.src=activePhoto();
+  photoStatus.textContent=savedPhoto()?'Your uploaded profile photo is active.':(serverPhoto?'Using the photo supplied by your sign-in profile.':'No profile photo selected yet.');
+  profileOverlay.classList.add('open');profileOverlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ };
+ window.saveMamboProfileName=function(){
+  const value=(profileNameInput.value||'').trim();
+  if(!value||value.length>60){if(photoStatus)photoStatus.textContent='Enter a display name of 1–60 characters.';return;}
+  try{localStorage.setItem(nameKey(),value);profileTitle.textContent=value;if(photoStatus)photoStatus.textContent='Your display name has been saved on this device.';if(typeof showMamboToast==='function')showMamboToast('Display name updated.');}
+  catch(_){if(photoStatus)photoStatus.textContent='Could not save the display name in this browser.';}
+ };
+ window.closeMamboProfile=function(){
+  profileOverlay.classList.remove('open');profileOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ };
+ window.mamboSignOut=async function(){
+  try{await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});}catch(_){}
+  authenticated=false;currentUserEmail='';serverPhoto='';window.closeMamboProfile();paintAuth();
+  if(typeof showMamboToast==='function')showMamboToast('You have signed out of Mambo.ke.');
+ };
+ window.mamboAuthAction=function(){if(authenticated)window.openMamboProfile();else window.openMemberPanel('login');};
+ if(header)header.onclick=window.mamboAuthAction;
+ if(floating)floating.onclick=window.mamboAuthAction;
+ if(photoInput)photoInput.addEventListener('change',()=>{
+  const file=photoInput.files&&photoInput.files[0];if(!file)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){photoStatus.textContent='Please choose a PNG, JPG or WebP image.';return;}
+  if(file.size>2*1024*1024){photoStatus.textContent='That image is larger than 2 MB. Choose a smaller photo.';photoInput.value='';return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   try{localStorage.setItem(photoKey(),String(reader.result));profileAvatar.src=String(reader.result);stripAvatar.src=String(reader.result);paintAuth();photoStatus.textContent='Your profile photo has been updated on this device.';}
+   catch(_){photoStatus.textContent='This browser could not save the photo. Try a smaller image.';}
+  };
+  reader.onerror=()=>{photoStatus.textContent='Could not read that image. Please try another.';};
+  reader.readAsDataURL(file);
+ });
+ if(profileOverlay)profileOverlay.addEventListener('click',e=>{if(e.target===profileOverlay)window.closeMamboProfile();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&profileOverlay.classList.contains('open'))window.closeMamboProfile();});
+ refreshAuth().then(()=>{let dismissed=false;try{dismissed=sessionStorage.getItem('mambo_guest_dismissed')==='1';}catch(_){}if(!authenticated&&!dismissed)window.openMemberPanel('login');});
+  window.addEventListener('pageshow',refreshAuth);
+})();
+</script>
+
+<style id="mambo-dyk-premium-layout">
+/* Clean, responsive Did You Know feature */
+#dyk-card{background:#101f38!important;border:1px solid #d5a928!important;border-radius:18px!important;overflow:hidden;box-shadow:0 10px 28px rgba(10,26,58,.12)}
+#dyk-card .card-content{padding:clamp(17px,3vw,26px)!important}
+#dyk-card .dyk-flex{display:flex;align-items:stretch;gap:20px}
+#dyk-card .dyk-left{min-width:112px;border-radius:14px!important;background:#192e4e!important;color:#f5cf62!important;border:1px solid rgba(245,207,98,.3);padding:16px 12px!important}
+#dyk-card #dyk-icon{font-size:42px!important}
+#dyk-card #dyk-cat{font-size:10px!important;letter-spacing:1px;font-weight:800;color:#f5cf62}
+#dyk-card #dyk-count{font-size:12px!important;color:#dbe4f0}
+#dyk-card .dyk-kicker{display:block;color:#f5cf62!important;font-size:11px!important;font-weight:800;letter-spacing:1.2px}
+#dyk-card #dyk-title{color:#fff!important;font:700 clamp(21px,2.7vw,28px)/1.2 Georgia,serif!important;margin:12px 0 9px!important}
+#dyk-card #dyk-desc{color:#e0e7f0!important;font:15px/1.7 Arial,sans-serif!important;margin:0!important}
+#dyk-card #dyk-text-wrap{min-height:145px;transition:opacity .25s ease,transform .25s ease}
+#dyk-card .dyk-out{opacity:0;transform:translateY(7px)}
+#dyk-card .dyk-in{opacity:1;transform:translateY(0)}
+#dyk-card .dyk-controls{display:flex;gap:10px;margin-top:18px}
+#dyk-card .dyk-btn{min-height:42px;padding:10px 18px!important;border-radius:9px!important;font-weight:700!important;font-size:14px!important;cursor:pointer;transition:background .2s ease,transform .2s ease}
+#dyk-card .dyk-btn:hover{transform:translateY(-1px)}
+#dyk-card .dyk-prev{background:transparent!important;color:#fff!important;border:1px solid #718096!important}
+#dyk-card .dyk-next{background:#f5cf62!important;color:#101f38!important;border:1px solid #f5cf62!important}
+#dyk-card .dyk-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){#dyk-card .dyk-flex{flex-direction:column;gap:13px}#dyk-card .dyk-left{min-width:0;min-height:70px;flex-direction:row!important;justify-content:flex-start!important;gap:13px;padding:10px 14px!important}#dyk-card #dyk-icon{font-size:34px!important}#dyk-card #dyk-text-wrap{min-height:0}#dyk-card #dyk-title{font-size:22px!important}#dyk-card #dyk-desc{font-size:14px!important}#dyk-card .dyk-controls{display:flex;gap:9px}#dyk-card .dyk-btn{flex:1;padding:11px 8px!important}}
+@media(prefers-reduced-motion:reduce){#dyk-card *{transition:none!important}}
+</style>
+<script id="mambo-dyk-global-interactivity">
+(function(){
+ const card=document.getElementById('dyk-card');
+ if(!card||!Array.isArray(window.dykData)||!window.dykData.length)return;
+ const content=card.querySelector('.dyk-flex > div:last-child');
+ const textWrap=document.getElementById('dyk-text-wrap');
+ if(!content||!textWrap)return;
+ const oldRow=Array.from(content.children).find(el=>el!==textWrap&&el.tagName==='DIV');
+ if(oldRow){
+   oldRow.innerHTML='';
+   oldRow.className='dyk-controls';
+   const prev=document.createElement('button');prev.type='button';prev.className='dyk-btn dyk-prev';prev.textContent='← Previous';prev.addEventListener('click',window.dykPrev);
+   const next=document.createElement('button');next.type='button';next.className='dyk-btn dyk-next';next.textContent='Next fact →';next.addEventListener('click',window.dykNext);
+   oldRow.append(prev,next);
+ }
+ const kicker=content.querySelector('small');
+ if(kicker)kicker.className='dyk-kicker';
+ window.dykIndex=0;
+ window.dykShow(0);
+})();
+</script>
+<script id="mambo-profile-label-polish">
+(function(){
+ const header=document.getElementById('mamboAuthButton');
+ if(!header)return;
+ const label=header.querySelector('.mambo-profile-label');
+ const originalRefresh=window.refreshMamboAuth;
+ function getShortName(){
+  let email='',authenticated=false;
+  try{
+   const title=header.getAttribute('title')||'';
+   authenticated=header.classList.contains('is-signed-in');
+   email=title;
+  }catch(_){}
+  if(!authenticated)return 'Sign in';
+  let name='';
+  try{
+   const key='mambo_profile_name_'+email.toLowerCase();
+   name=localStorage.getItem(key)||'';
+  }catch(_){}
+  if(!name){
+   const part=(email.split('@')[0]||'Reader').replace(/[._-]+/g,' ').replace(/\d+/g,' ').trim();
+   name=part.replace(/\b\w/g,c=>c.toUpperCase())||'Reader';
+  }
+  return name.length>14?name.slice(0,13).trimEnd()+'…':name;
+ }
+ function paint(){if(label)label.textContent=getShortName();}
+ const observer=new MutationObserver(paint);
+ observer.observe(header,{attributes:true,attributeFilter:['title','class']});
+ if(typeof originalRefresh==='function'){
+  window.refreshMamboAuth=async function(){const result=await originalRefresh.apply(this,arguments);paint();return result;};
+ }
+ const save=window.saveMamboProfileName;
+ if(typeof save==='function')window.saveMamboProfileName=function(){save();paint();};
+ paint();
+})();
+</script>
+
+
+<style id="mambo-dyk-solid-contrast-fix">
+/* Solid, high-contrast colours: no image, gradient or translucent layer behind the facts. */
+#dyk-card, #dyk-card.card { background-color:#102747 !important; background-image:none !important; color:#ffffff !important; border:2px solid #d6ad36 !important; }
+#dyk-card::before, #dyk-card::after, #dyk-card .card-content::before, #dyk-card .card-content::after { content:none !important; display:none !important; }
+#dyk-card > .card-content { background-color:#102747 !important; background-image:none !important; opacity:1 !important; }
+#dyk-card .dyk-flex > div:last-child { background-color:transparent !important; background-image:none !important; }
+#dyk-card #dyk-text-wrap { background-color:#102747 !important; background-image:none !important; opacity:1; }
+#dyk-card #dyk-title { color:#ffffff !important; text-shadow:none !important; opacity:1 !important; }
+#dyk-card #dyk-desc { color:#f1f5f9 !important; text-shadow:none !important; opacity:1 !important; }
+#dyk-card .dyk-kicker { color:#f6d365 !important; opacity:1 !important; }
+#dyk-card .dyk-left { background-color:#071a31 !important; background-image:none !important; color:#f6d365 !important; }
+#dyk-card #dyk-cat { color:#f6d365 !important; }
+#dyk-card #dyk-count { color:#ffffff !important; }
+#dyk-card .dyk-prev { background-color:#ffffff !important; color:#102747 !important; border:1px solid #ffffff !important; }
+#dyk-card .dyk-next { background-color:#f6d365 !important; color:#102747 !important; border:1px solid #f6d365 !important; }
+
+
+/* Compact thumbnails for the cards beside the homepage main story */
+.home-side-card{display:flex!important;flex-direction:row!important;align-items:center!important;gap:11px!important;min-height:82px;padding:10px 12px!important;}
+.home-side-card .home-side-copy{order:1;flex:1 1 auto;min-width:0;}
+.home-side-thumb{order:2;display:block;flex:0 0 84px;width:84px;height:60px;min-width:84px;max-width:84px;object-fit:cover;border-radius:6px;margin:0!important;}
+@media(max-width:700px){.home-side-card{gap:8px!important;min-height:72px;padding:9px!important}.home-side-thumb{flex-basis:68px;width:68px;height:50px;min-width:68px;max-width:68px}}
+
+/* Compact editorial thumbnails for homepage READ MORE cards */
+.home-read-more-card .home-read-more-thumb{order:1!important;width:72px!important;height:54px!important;min-width:72px!important;max-width:72px!important;flex:0 0 72px!important;object-fit:cover!important;border-radius:6px!important;margin:0 10px 0 0!important}
+@media(max-width:700px){.home-read-more-card .home-read-more-thumb{width:60px!important;height:45px!important;min-width:60px!important;max-width:60px!important;flex:0 0 60px!important;margin:0 8px 0 0!important}}
+</style>
+
+
+<script id="mambo-existing-layout-cms-bridge">
+(function(){
+  function plainText(html){
+    const box=document.createElement('div');box.innerHTML=String(html||'');
+    return (box.textContent||box.innerText||'').replace(/\s+/g,' ').trim();
+  }
+  function applyManagedStoryCards(stories){
+    const lookup=Object.fromEntries(stories.map(s=>[s.id,s]));
+    document.querySelectorAll('[onclick*="openStory("]').forEach(card=>{
+      const handler=card.getAttribute('onclick')||'';
+      const match=handler.match(/openStory\(['"]([^'"]+)['"]\)/);
+      if(!match)return;
+      const story=lookup[match[1]];
+      if(!story)return;
+      const image=card.querySelector('img');
+      const category=card.querySelector('small');
+      const title=card.querySelector('.card-content h2,.card-content h3,.card-content p,h2,h3,p');
+      if(image&&story.image){image.src=story.image;image.alt=story.title||'';}
+      if(category)category.textContent=String(story.category||'NEWS').toUpperCase();
+      if(title)title.textContent=story.title||'';
+    });
+  }
+  function applyFeatured(story){
+    const lead=document.querySelector('#page-home .main > .left.card');
+    if(!lead||!story)return;
+    const image=lead.querySelector(':scope > img');
+    const content=lead.querySelector('.card-content');
+    if(!content)return;
+    const category=content.querySelector('small');
+    const title=content.querySelector('h2');
+    const paragraphs=content.querySelectorAll('p');
+    const summary=story.summary||plainText(story.body).slice(0,240);
+    if(image){image.src=story.image||image.getAttribute('src')||'';image.alt=story.title||'Mambo.ke featured story';}
+    if(category)category.textContent=String(story.category||'NEWS').toUpperCase();
+    if(title)title.textContent=story.title||'';
+    if(paragraphs[0])paragraphs[0].textContent=summary;
+    if(paragraphs[1])paragraphs[1].textContent='Read the full story →';
+    const byline=content.querySelector('small:last-child');
+    if(byline)byline.textContent='By Mambo.ke • Featured story';
+    lead.onclick=function(){openStory(story.id);};
+    lead.setAttribute('data-cms-featured-story',story.id);
+  }
+  function applyDidYouKnow(facts){
+    if(!Array.isArray(facts)||!facts.length||!Array.isArray(window.dykData))return;
+    window.dykData=facts.map(f=>({
+      cat:String(f.cat||'FACT'),icon:String(f.icon||'💡'),
+      title:String(f.title||''),desc:String(f.desc||''),
+      source:String(f.source||''),url:String(f.url||'')
+    })).filter(f=>f.title&&f.desc);
+    if(!window.dykData.length)return;
+    window.dykIndex=0;
+    if(typeof window.dykShow==='function')window.dykShow(0);
+  }
+  function applyBreaking(stories,settings){
+    const ids=Array.isArray(settings.breaking_story_ids)?settings.breaking_story_ids:[];
+    const items=ids.map(id=>stories.find(s=>s.id===id)).filter(Boolean);
+    if(items.length&&typeof breakingNews!=='undefined'&&Array.isArray(breakingNews)){
+      breakingNews.splice(0,breakingNews.length,...items.map(s=>({text:s.title,story:s.id})));
+      window.mamboBreakingInterval=Math.max(3000,Math.min(30000,(Number(settings.breaking_interval)||5)*1000));
+      if(typeof window.showBreaking==='function')window.showBreaking(0);
+      if(typeof window.restartBreaking==='function')window.restartBreaking();
+    }
+  }
+
+  const CATEGORY_MAP={
+    'POLITICS':'politics','SPORTS':'sports','BUSINESS':'business','ENTERTAINMENT':'entertainment',
+    'TECH & WORLD NEWS':'tech','HEALTH':'health','EDUCATION':'education','FEATURES':'features','CRIME & JUSTICE':'crime-justice'
+  };
+  function categoryKey(value){
+    const v=String(value||'').toUpperCase();
+    if(/SPORT/.test(v))return 'SPORTS';if(/BUSINESS|ECONOM|FINANCE/.test(v))return 'BUSINESS';
+    if(/ENTERTAIN/.test(v))return 'ENTERTAINMENT';if(/HEALTH/.test(v))return 'HEALTH';
+    if(/EDUCAT/.test(v))return 'EDUCATION';if(/FEATURE/.test(v))return 'FEATURES';
+    if(/CRIME|JUSTICE/.test(v))return 'CRIME & JUSTICE';if(/TECH|WORLD/.test(v))return 'TECH & WORLD NEWS';
+    if(/POLITIC|GOVERN/.test(v))return 'POLITICS';return '';
+  }
+  function storyCard(story, textOnly=false, readMore=false){
+    const card=document.createElement('div');card.className='card';card.setAttribute('role','button');card.tabIndex=0;
+    card.setAttribute('data-mambo-cms-card',story.id);card.onclick=()=>openStory(story.id);
+    if(textOnly&&readMore){card.classList.add('home-read-more-card');}else if(textOnly){card.classList.add('home-side-card');}
+    else if(story.image){const img=document.createElement('img');img.src=story.image;img.alt=story.title||'';card.appendChild(img);}
+    const content=document.createElement('div');if(textOnly)content.className=readMore?'home-read-more-copy':'home-side-copy';else content.className='card-content';
+    const cat=document.createElement('small');cat.textContent=String(story.category||'NEWS').toUpperCase();
+    cat.style.cssText='color:#dc2626;font-weight:bold;';content.appendChild(cat);
+    const title=document.createElement('p');title.style.fontWeight='bold';title.textContent=story.title||'';content.appendChild(title);
+    if(textOnly){const meta=document.createElement('small');meta.style.color='gray';meta.textContent='Click to read';content.appendChild(meta);}
+    card.appendChild(content);
+    if(textOnly){
+      const fallbackImages={'wedding-weekend':'https://images.unsplash.com/photo-1519741497674-611481863552?w=400','sharp-boys':'sharp-boys.png','story-sha':'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400','tech-starlink':'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400'};
+      const image=story.image||fallbackImages[story.id];
+      if(image){const img=document.createElement('img');img.className=textOnly&&readMore?'home-read-more-thumb':'home-side-thumb';img.src=image;img.alt=story.title||'';img.loading='lazy';card.appendChild(img);}
+    }
+    return card;
+  }
+  function applyHomeCategoryCards(stories,settings){
+    const home=document.getElementById('page-home');if(!home)return;
+    const groups=[...home.querySelectorAll('.section')];
+    const renderedCategories=new Set();
+    groups.forEach(section=>{
+      const heading=section.querySelector('h3');if(!heading)return;
+      const label=heading.textContent.toUpperCase();let cat='';
+      if(label.includes('ENTERTAINMENT'))cat='ENTERTAINMENT';else if(label.includes('HEALTH'))cat='HEALTH';else if(label.includes('POLITICS'))cat='POLITICS';else if(label.includes('EDUCATION'))cat='EDUCATION';else if(label.includes('TECH'))cat='TECH & WORLD NEWS';else if(label.includes('WORLD NEWS'))cat='TECH & WORLD NEWS';else if(label.includes('BUSINESS'))cat='BUSINESS';
+      if(!cat||renderedCategories.has(cat))return;
+      const grid=section.querySelector('div[style*="grid-template-columns"]');if(!grid)return;
+      renderedCategories.add(cat);
+      const managed=stories.filter(s=>s.status==='published'&&categoryKey(s.category)===cat);
+      if(!managed.length)return;
+      const configured=settings.home_category_cards&&Object.prototype.hasOwnProperty.call(settings.home_category_cards,cat);
+      const ids=configured?settings.home_category_cards[cat]:managed.slice(0,4).map(s=>s.id);
+      const chosen=(ids||[]).map(id=>managed.find(s=>s.id===id)).filter(Boolean).slice(0,4);
+      // Preserve the original section and grid styling; only replace its card contents.
+      const legacy=[...grid.children].filter(el=>!el.hasAttribute('data-mambo-cms-card'));
+      const keepLegacy=(configured||chosen.length)?[]:legacy;
+      grid.replaceChildren(...keepLegacy,...chosen.map(s=>storyCard(s,false)));
+    });
+  }
+  function applyCategoryPages(stories){
+    Object.entries(CATEGORY_MAP).forEach(([category,page])=>{
+      const root=document.getElementById('page-'+page);if(!root)return;
+      const grid=root.querySelector('.section div[style*="grid-template-columns"]');if(!grid)return;
+      const items=stories.filter(s=>s.status==='published'&&categoryKey(s.category)===category);
+      items.slice().reverse().forEach(story=>{
+        if(grid.querySelector(`[data-mambo-cms-card="${CSS.escape(story.id)}"]`))return;
+        const categoryRoots=Object.values(CATEGORY_MAP).map(name=>document.getElementById('page-'+name)).filter(Boolean);
+        let existingCard=null;
+        for(const pageRoot of categoryRoots){
+          existingCard=[...pageRoot.querySelectorAll('[onclick*="openStory("]')].find(card=>{const match=(card.getAttribute('onclick')||'').match(/openStory\(['\"]([^'\"]+)['\"]\)/);return match&&match[1]===story.id;});
+          if(existingCard)break;
+        }
+        if(existingCard){grid.prepend(existingCard);}
+        else grid.prepend(storyCard(story,false));
+      });
+    });
+  }
+
+  function decorateHomepageReadMore(section, stories){
+    if(!section)return;
+    const fallbackImages={
+      'wedding-weekend':'https://images.unsplash.com/photo-1519741497674-611481863552?w=400',
+      'sharp-boys':'sharp-boys.png',
+      'story-sha':'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400',
+      'tech-starlink':'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400'
+    };
+    section.querySelectorAll(':scope > .card').forEach(card=>{
+      if(card.querySelector('.home-read-more-thumb'))return;
+      const match=(card.getAttribute('onclick')||'').match(/openStory\(['"]([^'"]+)['"]\)/);
+      if(!match)return;
+      const id=match[1];
+      const story=(stories||[]).find(item=>String(item.id)===id);
+      const image=(story&&story.image)||fallbackImages[id];
+      if(!image)return;
+      card.classList.add('home-read-more-card');
+      const copy=document.createElement('div');
+      copy.className='home-read-more-copy';
+      while(card.firstChild)copy.appendChild(card.firstChild);
+      const thumb=document.createElement('img');
+      thumb.className='home-read-more-thumb';
+      thumb.src=image;
+      thumb.alt=(story&&story.title)||copy.querySelector('p')?.textContent||'Story thumbnail';
+      thumb.loading='lazy';
+      thumb.onerror=function(){this.style.display='none';};
+      card.append(copy,thumb);
+    });
+  }
+
+  function ensureDevelopingStoriesHeading(right){
+    if(!right)return;
+    let heading=right.querySelector(':scope > .developing-stories-heading');
+    if(!heading){
+      heading=document.createElement('div');
+      heading.className='developing-stories-heading';
+      heading.innerHTML='<span class="developing-pulse" aria-hidden="true"></span><span>DEVELOPING STORIES</span>';
+    }
+    right.prepend(heading);
+  }
+
+  function applyHomeTextAndReadMore(stories,settings){
+    const home=document.getElementById('page-home');if(!home)return;
+    const right=home.querySelector('.main .right');
+    if(right&&Array.isArray(settings.home_text_ids)){
+      const chosen=settings.home_text_ids.map(id=>stories.find(s=>s.id===id&&s.status==='published')).filter(Boolean).slice(0,8);
+      right.replaceChildren(...chosen.map(s=>storyCard(s,true)));
+    }
+    ensureDevelopingStoriesHeading(right);
+    const readHeading=[...home.querySelectorAll('h3')].find(el=>el.textContent.trim().toUpperCase().startsWith('READ MORE'));
+    const section=readHeading?.closest('.section');
+    if(section&&Array.isArray(settings.read_more_ids)){
+      const chosen=settings.read_more_ids.map(id=>stories.find(s=>s.id===id&&s.status==='published')).filter(Boolean).slice(0,20);
+      const cards=section.querySelectorAll(':scope > .card');cards.forEach(card=>card.remove());
+      chosen.forEach(s=>section.appendChild(storyCard(s,true,true)));
+    }
+    decorateHomepageReadMore(section,stories);
+  }
+
+  async function connect(){
+    const initialHome=document.getElementById('page-home');
+    const initialReadHeading=[...(initialHome?.querySelectorAll('h3')||[])].find(el=>el.textContent.trim().toUpperCase().startsWith('READ MORE'));
+    decorateHomepageReadMore(initialReadHeading?.closest('.section'),[]);
+    try{
+      const response=await fetch('/api/content',{method:'GET',credentials:'same-origin',cache:'no-store'});
+      if(!response.ok)return;
+      const payload=await response.json();
+      const stories=Array.isArray(payload.stories)?payload.stories:[];
+      const settings=payload.settings||{};
+      window.mamboCmsStories=Object.fromEntries(stories.map(s=>[s.id,{...s,cat:s.category,img:s.image}]));
+      applyManagedStoryCards(stories);
+      applyHomeCategoryCards(stories,settings);
+      applyCategoryPages(stories);
+      applyHomeTextAndReadMore(stories,settings);
+      const featuredId=settings.featured_story;
+      const featured=stories.find(s=>s.id===featuredId);
+      if(featured)applyFeatured(featured);
+      applyDidYouKnow(settings.dyk_data);
+      applyBreaking(stories,settings);
+    }catch(error){console.warn('Mambo.ke CMS connection unavailable; showing the saved homepage content.',error);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',connect,{once:true});
+  else connect();
+  function restoreDevelopingLabel(){
+    const right=document.querySelector('#page-home .main .right');
+    if(!right)return;
+    let heading=right.querySelector(':scope > .developing-stories-heading');
+    if(!heading){
+      heading=document.createElement('div');
+      heading.className='developing-stories-heading';
+      heading.innerHTML='<span class="developing-pulse" aria-hidden="true"></span><span>DEVELOPING STORIES</span>';
+      right.prepend(heading);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreDevelopingLabel,{once:true});
+  else restoreDevelopingLabel();
+})();
+</script>
+
+
+<script id="mambo-loader-controller">
+(function(){
+  var loader=document.getElementById('mambo-page-loader');
+  if(!loader)return;
+  var dismissed=false;
+  function dismiss(){
+    if(dismissed)return;
+    dismissed=true;
+    loader.classList.add('mambo-loader-hidden');
+    window.setTimeout(function(){if(loader.parentNode)loader.parentNode.removeChild(loader);},650);
+  }
+  if(document.readyState==='complete')window.setTimeout(dismiss,250);
+  else window.addEventListener('load',function(){window.setTimeout(dismiss,300);},{once:true});
+  /* Never leave the screen covering the site if a slow asset or connection stalls. */
+  window.setTimeout(dismiss,9000);
+})();
+</script>
+
 </body>
 </html>
+

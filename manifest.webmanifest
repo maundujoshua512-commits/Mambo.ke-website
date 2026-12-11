@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Mambo.ke Digital Newspaper",
+  "short_name": "Mambo.ke",
+  "description": "Kenyan news, breaking stories, politics, business, technology, health, education and features.",
+  "lang": "en-KE",
+  "start_url": "/?source=installed-app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f4f8",
+  "theme_color": "#101827",
+  "categories": ["news", "magazines", "social"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Latest news", "short_name": "Latest", "url": "/" },
+    { "name": "Admin dashboard", "short_name": "Admin", "url": "/admin.html" }
+  ]
+}
